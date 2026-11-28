@@ -36,10 +36,11 @@ struct Tunnel {
 struct State {
     task: Option<JoinHandle<()>>,
     url: Option<String>,
-    status: String,
+    /// Status code (string `tunnel_<code>` in the app) and its detail (an error, a port).
+    status: (&'static str, String),
 }
 
-static STATE: Mutex<State> = Mutex::new(State { task: None, url: None, status: String::new() });
+static STATE: Mutex<State> = Mutex::new(State { task: None, url: None, status: ("", String::new()) });
 
 fn runtime() -> &'static tokio::runtime::Runtime {
     static RT: OnceLock<tokio::runtime::Runtime> = OnceLock::new();
@@ -49,14 +50,14 @@ fn runtime() -> &'static tokio::runtime::Runtime {
 }
 
 /// `(public MCP URL without the token, status line)` for the settings screen.
-pub fn status() -> (Option<String>, String) {
+pub fn status() -> (Option<String>, (&'static str, String)) {
     let state = STATE.lock().unwrap();
     (state.url.clone(), state.status.clone())
 }
 
-fn report(url: Option<String>, text: &str) {
+fn report(url: Option<String>, code: &'static str, detail: &str) {
     let mut state = STATE.lock().unwrap();
-    (state.url, state.status) = (url, text.to_owned());
+    (state.url, state.status) = (url, (code, detail.to_owned()));
 }
 
 /// Turn the tunnel on or off. Enabling while it already runs changes nothing,
@@ -72,9 +73,9 @@ pub fn set(core: &Arc<Core>, enabled: bool, rotate: bool) {
         }
     }
     if !enabled {
-        return report(None, "");
+        return report(None, "", "");
     }
-    report(None, if rotate { "Getting a new URL…" } else { "Connecting…" });
+    report(None, if rotate { "rotating" } else { "connecting" }, "");
 
     let core = core.clone();
     let task = runtime().spawn(async move {
@@ -83,20 +84,20 @@ pub fn set(core: &Arc<Core>, enabled: bool, rotate: bool) {
             let result = tokio::task::spawn_blocking(move || register(&core, rotate)).await;
             match result.unwrap_or_else(|e| Err(Failure::Retry(e.to_string()))) {
                 Ok(t) => break t,
-                Err(Failure::Fatal(e)) => return report(None, &e),
+                Err(Failure::Fatal(server_port)) => return report(None, "port_mismatch", &server_port),
                 Err(Failure::Retry(e)) => {
                     log::warn!("MCP tunnel registration failed: {e}");
-                    report(None, &format!("Tunnel unavailable ({e}). Retrying in 30 s…"));
+                    report(None, "unavailable", &e);
                 }
             }
             tokio::time::sleep(Duration::from_secs(30)).await;
         };
         let tls = match exposr_proto::tls::client_config(exposr_proto::tls::Trust::Fingerprint(tunnel.fingerprint)) {
             Ok(tls) => tls,
-            Err(e) => return report(None, &format!("Tunnel error: {e}")),
+            Err(e) => return report(None, "error", &e.to_string()),
         };
         // shortcut: "running" means registered; reachability isn't probed. Errors are in logcat (tag exposr).
-        report(Some(format!("{TUNNEL_BASE}{}/mcp", tunnel.path)), "Tunnel running.");
+        report(Some(format!("{TUNNEL_BASE}{}/mcp", tunnel.path)), "running", "");
         exposr_client::run(exposr_client::Config { server: tunnel.server, server_name: None, token: tunnel.token, tls }).await;
     });
     STATE.lock().unwrap().task = Some(task);
@@ -105,7 +106,7 @@ pub fn set(core: &Arc<Core>, enabled: bool, rotate: bool) {
 enum Failure {
     /// Network trouble: try again later.
     Retry(String),
-    /// Needs the user: retrying would only create more registrations.
+    /// The server forwards to this other port. Needs the user: retrying would only create more registrations.
     Fatal(String),
 }
 
@@ -143,11 +144,7 @@ fn register(core: &Core, rotate: bool) -> Result<Tunnel, Failure> {
     std::fs::write(&file, serde_json::to_string(&t).unwrap()).map_err(|e| Failure::Retry(format!("cannot save {}: {e}", file.display())))?;
     if t.port != port {
         // Never run this tunnel: it would expose whatever listens on that other port (Rustart's server).
-        return Err(Failure::Fatal(format!(
-            "This Exposr server forwards phone tunnels to port {}, not {port}. Set the port to {} here \
-             (and turn off Rustart's MCP server), or update Exposr.",
-            t.port, t.port
-        )));
+        return Err(Failure::Fatal(t.port.to_string()));
     }
     Ok(t)
 }

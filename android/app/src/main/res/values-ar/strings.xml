@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">الخادم</string>
+    <string name="mcp_server">خادم MCP</string>
+    <string name="status_running">يعمل على %1$s</string>
+    <string name="status_stopped">متوقف</string>
+    <string name="server_error">تعذّر التشغيل على المنفذ %1$s: %2$s</string>
+    <string name="port">المنفذ</string>
+    <string name="apply">تطبيق</string>
+    <string name="port_invalid">يجب أن يكون المنفذ بين 1024 و65535</string>
+    <string name="token_note">رمز الوصول. يجب أن يتضمّنه كل طلب.</string>
+    <string name="copy_token">نسخ الرمز</string>
+    <string name="new_token">رمز جديد</string>
+    <string name="new_token_confirm">هل تريد استبدال الرمز؟ ستفقد المساعدات التي تستخدم الرمز الحالي إمكانية الوصول إلى أن تعطيها الرمز الجديد.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">الوصول عن بُعد</string>
+    <string name="tunnel_switch">عنوان URL عام عبر Exposr</string>
+    <string name="tunnel_off">متوقف: لا يمكن الوصول إلى الخادم إلا من هذا الهاتف.</string>
+    <string name="tunnel_starts">يبدأ مع الخادم.</string>
+    <string name="tunnel_connecting">جارٍ الاتصال…</string>
+    <string name="tunnel_rotating">جارٍ الحصول على عنوان URL جديد…</string>
+    <string name="tunnel_unavailable">النفق غير متاح (%1$s). ستُعاد المحاولة بعد 30 ثانية…</string>
+    <string name="tunnel_running">النفق يعمل.</string>
+    <string name="tunnel_error">خطأ في النفق: %1$s</string>
+    <string name="tunnel_port_mismatch">خادم Exposr هذا يوجّه أنفاق الهواتف إلى المنفذ %1$s وليس %2$s. اضبط المنفذ على %1$s هنا أو حدّث Exposr.</string>
+    <string name="copy_url">نسخ عنوان URL للموصِّل</string>
+    <string name="tunnel_not_running">النفق لا يعمل</string>
+    <string name="new_url">عنوان URL جديد</string>
+    <string name="new_url_confirm">هل تريد استبدال عنوان URL العام؟ سيتوقف العنوان الحالي عن العمل.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">التحكم في الشاشة</string>
+    <string name="screen_switch">السماح للمساعدات برؤية الشاشة والتحكم فيها</string>
+    <string name="screen_note">يفعّل أدوات الشاشة: قراءة الشاشة ولقطات الشاشة والنقر والكتابة والتمرير السريع في أي تطبيق. يتطلب خدمة إمكانية الوصول أدناه. يظهر إشعار ما دام أحد المساعدات يستخدم الشاشة. لا تُقرأ حقول كلمات المرور أبدًا.</string>
+    <string name="sensitive_note">التطبيقات الحساسة: تُطلب موافقتك على هذا الهاتف قبل أن يقرأ أحد المساعدات أو ينفّذ إجراءً في تطبيق يحتوي اسم حزمته على إحدى هذه الكلمات (كلمة في كل سطر).</string>
+    <string name="save_list">حفظ القائمة</string>
+    <string name="saved">تم الحفظ</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">الأذونات</string>
+    <string name="grant">منح</string>
+    <string name="heading_audit">سجل التدقيق</string>
+    <string name="audit_empty">لا توجد استدعاءات للأدوات حتى الآن.</string>
+    <string name="replace">استبدال</string>
+    <string name="ask_never">السؤال: أبدًا</string>
+    <string name="ask_auto">السؤال: تلقائي</string>
+    <string name="ask_always">السؤال: دائمًا</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">الظهور فوق التطبيقات الأخرى</string>
+    <string name="perm_overlay_why">يتيح للخادم فتح التطبيقات والمنبّهات وشاشات الإعدادات أثناء عمله في الخلفية. لا يُرسم أي شيء فوق التطبيقات الأخرى.</string>
+    <string name="perm_contacts">جهات الاتصال</string>
+    <string name="perm_contacts_why">البحث في جهات الاتصال وقراءتها.</string>
+    <string name="perm_calendar">التقويم</string>
+    <string name="perm_calendar_why">عرض الأحداث وإنشاؤها.</string>
+    <string name="perm_notification_listener">الوصول إلى الإشعارات</string>
+    <string name="perm_notification_listener_why">عرض الإشعارات الظاهرة حاليًا.</string>
+    <string name="perm_accessibility">خدمة إمكانية الوصول</string>
+    <string name="perm_accessibility_why">قراءة الشاشة والنقر والكتابة والتمرير السريع في أي تطبيق. تُستخدم فقط عندما يكون التحكم في الشاشة مفعّلًا.</string>
+    <string name="perm_post_notifications">عرض الإشعارات</string>
+    <string name="perm_post_notifications_why">مطلوب لطلب موافقتك: بدونه تُرفض الإجراءات الحساسة.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">خادم MCP يعمل: يمكن لمساعدات الذكاء الاصطناعي استخدام هذا الهاتف</string>
+    <string name="channel_approvals">طلبات الموافقة</string>
+    <string name="notif_screen_title">مساعد ذكاء اصطناعي يستخدم شاشتك</string>
+    <string name="notif_screen_text">آخر إجراء: %1$s. أوقف التحكم في الشاشة في Unchained Droid لإيقافه.</string>
+    <string name="accessibility_description">يتيح لمساعدات الذكاء الاصطناعي التي ربطتها بتطبيق Unchained Droid قراءة الشاشة والنقر والكتابة والتمرير السريع في أي تطبيق. لا يعمل إلا عندما يكون التحكم في الشاشة مفعّلًا في Unchained Droid، ويطلب موافقتك في التطبيقات الحساسة، ولا يقرأ حقول كلمات المرور أبدًا.</string>
+
+    <!-- approval -->
+    <string name="approve">موافقة</string>
+    <string name="deny">رفض</string>
+    <string name="approval_title">هل تسمح بـ «%1$s»؟</string>
+    <string name="approval_why">السبب: %1$s</string>
+    <string name="approval_app">التطبيق: %1$s</string>
+    <string name="approval_target">الهدف: %1$s</string>
+    <string name="approval_text">النص المراد كتابته: %1$s</string>
+    <string name="approval_submit">سيُرسَل النص بعد ذلك.</string>
+    <string name="approval_arguments">التفاصيل: %1$s</string>
+    <string name="reason_sensitive_app">%1$s موجود في قائمة تطبيقاتك الحساسة</string>
+    <string name="reason_action">يبدو أن الهدف إجراء «%1$s»</string>
+    <string name="reason_unidentified">تعذّر تحديد هدف هذه النقرة</string>
+    <string name="reason_secret_field">سيُكتب النص في حقل كلمة مرور أو رمز PIN أو دفع</string>
+    <string name="reason_submit">سيُرسَل النص فورًا</string>
+    <string name="reason_always">اخترت الموافقة على كل استخدام لهذه الأداة</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">المنبّهات والمؤقّتات</string>
+    <string name="group_apps">التطبيقات</string>
+    <string name="group_contacts">جهات الاتصال</string>
+    <string name="group_calendar">التقويم</string>
+    <string name="group_device">الجهاز</string>
+    <string name="group_clipboard">الحافظة</string>
+    <string name="group_notifications">الإشعارات</string>
+    <string name="group_settings">الإعدادات</string>
+    <string name="group_screen">الشاشة</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">إنشاء منبّه</string>
+    <string name="tool_alarm_list">المنبّه التالي</string>
+    <string name="tool_alarm_dismiss">إيقاف المنبّه</string>
+    <string name="tool_timer_create">بدء مؤقّت</string>
+    <string name="tool_timer_dismiss">إيقاف المؤقّت</string>
+    <string name="tool_apps_list">عرض التطبيقات</string>
+    <string name="tool_apps_launch">تشغيل تطبيق</string>
+    <string name="tool_contacts_search">البحث في جهات الاتصال</string>
+    <string name="tool_contacts_get">تفاصيل جهة الاتصال</string>
+    <string name="tool_calendar_list_calendars">عرض التقاويم</string>
+    <string name="tool_calendar_list_events">عرض الأحداث</string>
+    <string name="tool_calendar_create_event">إنشاء حدث</string>
+    <string name="tool_device_battery">البطارية</string>
+    <string name="tool_device_flashlight">المصباح</string>
+    <string name="tool_device_get_volume">قراءة مستوى الصوت</string>
+    <string name="tool_device_set_volume">ضبط مستوى الصوت</string>
+    <string name="tool_device_set_ringer_mode">ضبط وضع الرنين</string>
+    <string name="tool_clipboard_read">قراءة الحافظة</string>
+    <string name="tool_clipboard_write">الكتابة في الحافظة</string>
+    <string name="tool_notifications_list">عرض الإشعارات</string>
+    <string name="tool_settings_open">فتح شاشة الإعدادات</string>
+    <string name="tool_screen_read">قراءة الشاشة</string>
+    <string name="tool_screen_screenshot">لقطة شاشة</string>
+    <string name="tool_screen_tap">نقر</string>
+    <string name="tool_screen_type">كتابة نص</string>
+    <string name="tool_screen_scroll">تمرير</string>
+    <string name="tool_screen_swipe">تمرير سريع</string>
+    <string name="tool_screen_global_action">التنقل في النظام</string>
+    <string name="tool_screen_wait">انتظار الشاشة</string>
+</resources>

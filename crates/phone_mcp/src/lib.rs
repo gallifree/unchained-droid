@@ -346,7 +346,7 @@ impl Core {
 
         let reason = match self.level(tool) {
             Level::Never => None,
-            Level::Always => Some("you chose to approve every use of this tool".to_owned()),
+            Level::Always => guard::Reason::new("always", ""),
             Level::Auto => guard::classify(tool.name, &args, &context, &self.config.lock().unwrap().sensitive_apps),
         };
         if let Some(reason) = reason {
@@ -386,18 +386,21 @@ impl Core {
                         Some(id) => id,
                         None => {
                             let id = random_token()[..16].to_owned();
-                            let mut lines = vec![format!("Why: {reason}")];
-                            if !trace.app.is_empty() {
-                                lines.push(format!("App: {} ({})", context["app_label"].as_str().unwrap_or_default(), trace.app));
-                            }
-                            if !trace.target.is_empty() {
-                                lines.push(format!("Target: {}", trace.target));
-                            }
-                            lines.push(match args.get("text").and_then(Value::as_str).filter(|_| tool.name == "screen_type") {
-                                Some(text) => format!("Text to type: {}{}", text.chars().take(200).collect::<String>(), if args["submit"] == true { " (then submit)" } else { "" }),
-                                None => format!("Arguments: {}", args.to_string().chars().take(300).collect::<String>()),
+                            // The phone words the prompt in the user's language from these parts.
+                            let typed = args.get("text").and_then(Value::as_str).filter(|_| tool.name == "screen_type");
+                            let prompt = json!({
+                                "id": id,
+                                "tool": tool.name,
+                                "tool_title": tool.title,
+                                "reason_code": reason.code,
+                                "reason_detail": reason.detail,
+                                "app_label": context["app_label"],
+                                "package": trace.app,
+                                "target": trace.target,
+                                "text": typed.map(|t| t.chars().take(200).collect::<String>()),
+                                "submit": args["submit"] == true,
+                                "arguments": args.to_string().chars().take(300).collect::<String>(),
                             });
-                            let prompt = json!({ "id": id, "title": format!("Allow \"{}\"?", tool.title), "text": lines.join("\n") });
                             if let Err(e) = self.platform.call("_approval_show", &prompt) {
                                 return ("failed", Err(format!("The user could not be asked for approval, so nothing was done: {e}")));
                             }
@@ -409,7 +412,7 @@ impl Core {
                     let request = json!({
                         "confirmation_required": true,
                         "approval_id": id,
-                        "reason": reason,
+                        "reason": reason.to_string(),
                         "message": "Nothing was done. The user is being asked on the phone to approve exactly this call. Tell them to look at \
                                     their phone. Once they tap Approve, call again within 60 s with the same arguments plus this approval_id. \
                                     You cannot approve it yourself.",
@@ -658,6 +661,18 @@ pub(crate) mod tests {
         core.update(|c| c.screen_control = true);
         show("com.android.chrome", "Next");
         core
+    }
+
+    /// The app shows tool and group names from string resources: a new tool needs its strings.
+    #[test]
+    fn every_tool_has_a_name_in_the_app() {
+        let strings = include_str!("../../../android/app/src/main/res/values/strings.xml");
+        for t in tools::TOOLS.iter() {
+            let group: String = t.group.to_lowercase().chars().map(|c| if c.is_alphanumeric() { c } else { '_' }).collect();
+            for key in [format!("tool_{}", t.name), format!("group_{group}")] {
+                assert!(strings.contains(&format!("name=\"{key}\"")), "strings.xml lacks {key}");
+            }
+        }
     }
 
     #[test]

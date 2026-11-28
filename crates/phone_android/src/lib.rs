@@ -25,7 +25,7 @@ use serde_json::{Value, json};
 
 static CORE: OnceLock<Arc<Core>> = OnceLock::new();
 static LISTENER: Mutex<Option<Listener>> = Mutex::new(None);
-/// Why the server could not start (port in use...), shown in the app.
+/// Why the server could not start (port in use...): the system's message, shown in the app after "Cannot start on port".
 static SERVER_ERROR: Mutex<String> = Mutex::new(String::new());
 
 /// Called once per process, from `Application.onCreate`.
@@ -89,20 +89,21 @@ pub fn command(request: &str) -> Value {
         "rotate_tunnel" if listener.is_some() => tunnel::set(core, core.config().tunnel, true),
         _ => {}
     }
-    let (tunnel_url, tunnel_status) = tunnel::status();
+    let (tunnel_url, (tunnel_status, tunnel_detail)) = tunnel::status();
     let mut state = core.state();
     state["running"] = listener.is_some().into();
     state["server_error"] = SERVER_ERROR.lock().unwrap().clone().into();
     // "" rather than null: org.json reads a JSON null string as the text "null".
     state["tunnel_url"] = tunnel_url.unwrap_or_default().into();
     state["tunnel_status"] = tunnel_status.into();
+    state["tunnel_detail"] = tunnel_detail.into();
     state
 }
 
 fn start(core: &Arc<Core>, listener: &mut Option<Listener>) {
     if listener.is_none() {
         let result = phone_mcp::listen(core.clone(), core.config().port);
-        *SERVER_ERROR.lock().unwrap() = result.as_ref().err().map(|e| format!("Cannot start on port {}: {e}", core.config().port)).unwrap_or_default();
+        *SERVER_ERROR.lock().unwrap() = result.as_ref().err().map(|e| e.to_string()).unwrap_or_default();
         *listener = result.ok();
     }
     tunnel::set(core, listener.is_some() && core.config().tunnel, false);

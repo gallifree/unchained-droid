@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">服务器</string>
+    <string name="mcp_server">MCP 服务器</string>
+    <string name="status_running">正在 %1$s 上运行</string>
+    <string name="status_stopped">已停止</string>
+    <string name="server_error">无法在端口 %1$s 上启动：%2$s</string>
+    <string name="port">端口</string>
+    <string name="apply">应用</string>
+    <string name="port_invalid">端口必须在 1024 到 65535 之间</string>
+    <string name="token_note">访问令牌。每个请求都必须携带它。</string>
+    <string name="copy_token">复制令牌</string>
+    <string name="new_token">新令牌</string>
+    <string name="new_token_confirm">要更换令牌吗？在您提供新令牌之前，使用当前令牌的助手将无法访问。</string>
+
+    <!-- remote -->
+    <string name="heading_remote">远程访问</string>
+    <string name="tunnel_switch">通过 Exposr 提供公开网址</string>
+    <string name="tunnel_off">已关闭：只能从本手机访问服务器。</string>
+    <string name="tunnel_starts">随服务器一起启动。</string>
+    <string name="tunnel_connecting">正在连接…</string>
+    <string name="tunnel_rotating">正在获取新网址…</string>
+    <string name="tunnel_unavailable">隧道不可用（%1$s）。30 秒后重试…</string>
+    <string name="tunnel_running">隧道运行中。</string>
+    <string name="tunnel_error">隧道错误：%1$s</string>
+    <string name="tunnel_port_mismatch">此 Exposr 服务器将手机隧道转发到端口 %1$s，而不是 %2$s。请在此处将端口设为 %1$s，或更新 Exposr。</string>
+    <string name="copy_url">复制连接器网址</string>
+    <string name="tunnel_not_running">隧道未运行</string>
+    <string name="new_url">新网址</string>
+    <string name="new_url_confirm">要更换公开网址吗？当前网址将失效。</string>
+
+    <!-- screen -->
+    <string name="heading_screen">屏幕控制</string>
+    <string name="screen_switch">允许助手查看和控制屏幕</string>
+    <string name="screen_note">开启屏幕工具：在任何应用中读取屏幕、截图、点按、输入文字和滑动。需要下方的无障碍服务。助手使用屏幕期间会显示通知。绝不会读取密码输入框。</string>
+    <string name="sensitive_note">敏感应用：如果应用的软件包名称包含以下任一词语（每行一个），助手在其中读取或操作之前，会先在本手机上征求您的同意。</string>
+    <string name="save_list">保存列表</string>
+    <string name="saved">已保存</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">权限</string>
+    <string name="grant">授予</string>
+    <string name="heading_audit">审计日志</string>
+    <string name="audit_empty">尚无工具调用。</string>
+    <string name="replace">更换</string>
+    <string name="ask_never">询问：从不</string>
+    <string name="ask_auto">询问：自动</string>
+    <string name="ask_always">询问：始终</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">显示在其他应用的上层</string>
+    <string name="perm_overlay_why">让服务器在后台运行时可以打开应用、闹钟和设置界面。不会在其他应用上方绘制任何内容。</string>
+    <string name="perm_contacts">通讯录</string>
+    <string name="perm_contacts_why">搜索和读取联系人。</string>
+    <string name="perm_calendar">日历</string>
+    <string name="perm_calendar_why">列出和创建日程。</string>
+    <string name="perm_notification_listener">通知使用权</string>
+    <string name="perm_notification_listener_why">列出当前显示的通知。</string>
+    <string name="perm_accessibility">无障碍服务</string>
+    <string name="perm_accessibility_why">在任何应用中读取屏幕、点按、输入文字和滑动。仅在屏幕控制开启时使用。</string>
+    <string name="perm_post_notifications">显示通知</string>
+    <string name="perm_post_notifications_why">用于征求您的批准：没有此权限，敏感操作会被拒绝。</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP 服务器运行中：AI 助手可以使用本手机</string>
+    <string name="channel_approvals">批准请求</string>
+    <string name="notif_screen_title">AI 助手正在使用您的屏幕</string>
+    <string name="notif_screen_text">上一个操作：%1$s。在 Unchained Droid 中关闭屏幕控制即可停止。</string>
+    <string name="accessibility_description">允许您连接到 Unchained Droid 的 AI 助手在任何应用中读取屏幕、点按、输入文字和滑动。仅在 Unchained Droid 中开启屏幕控制时才会操作，在敏感应用中会征求您的批准，并且绝不读取密码输入框。</string>
+
+    <!-- approval -->
+    <string name="approve">批准</string>
+    <string name="deny">拒绝</string>
+    <string name="approval_title">允许“%1$s”吗？</string>
+    <string name="approval_why">原因：%1$s</string>
+    <string name="approval_app">应用：%1$s</string>
+    <string name="approval_target">目标：%1$s</string>
+    <string name="approval_text">要输入的文字：%1$s</string>
+    <string name="approval_submit">随后将提交该文字。</string>
+    <string name="approval_arguments">详情：%1$s</string>
+    <string name="reason_sensitive_app">%1$s 在您的敏感应用列表中</string>
+    <string name="reason_action">目标看起来是“%1$s”操作</string>
+    <string name="reason_unidentified">无法识别此次点按的目标</string>
+    <string name="reason_secret_field">文字将输入到密码、PIN 码或支付输入框</string>
+    <string name="reason_submit">文字将立即提交</string>
+    <string name="reason_always">您选择了每次使用此工具都需批准</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">闹钟和计时器</string>
+    <string name="group_apps">应用</string>
+    <string name="group_contacts">通讯录</string>
+    <string name="group_calendar">日历</string>
+    <string name="group_device">设备</string>
+    <string name="group_clipboard">剪贴板</string>
+    <string name="group_notifications">通知</string>
+    <string name="group_settings">设置</string>
+    <string name="group_screen">屏幕</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">创建闹钟</string>
+    <string name="tool_alarm_list">下一个闹钟</string>
+    <string name="tool_alarm_dismiss">关闭闹钟</string>
+    <string name="tool_timer_create">启动计时器</string>
+    <string name="tool_timer_dismiss">关闭计时器</string>
+    <string name="tool_apps_list">列出应用</string>
+    <string name="tool_apps_launch">启动应用</string>
+    <string name="tool_contacts_search">搜索联系人</string>
+    <string name="tool_contacts_get">联系人详情</string>
+    <string name="tool_calendar_list_calendars">列出日历</string>
+    <string name="tool_calendar_list_events">列出日程</string>
+    <string name="tool_calendar_create_event">创建日程</string>
+    <string name="tool_device_battery">电池</string>
+    <string name="tool_device_flashlight">手电筒</string>
+    <string name="tool_device_get_volume">读取音量</string>
+    <string name="tool_device_set_volume">设置音量</string>
+    <string name="tool_device_set_ringer_mode">设置响铃模式</string>
+    <string name="tool_clipboard_read">读取剪贴板</string>
+    <string name="tool_clipboard_write">写入剪贴板</string>
+    <string name="tool_notifications_list">列出通知</string>
+    <string name="tool_settings_open">打开设置界面</string>
+    <string name="tool_screen_read">读取屏幕</string>
+    <string name="tool_screen_screenshot">截图</string>
+    <string name="tool_screen_tap">点按</string>
+    <string name="tool_screen_type">输入文字</string>
+    <string name="tool_screen_scroll">滚动</string>
+    <string name="tool_screen_swipe">滑动</string>
+    <string name="tool_screen_global_action">系统导航</string>
+    <string name="tool_screen_wait">等待屏幕</string>
+</resources>

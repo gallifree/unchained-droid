@@ -101,30 +101,63 @@ pub fn is_otp_app(package: &str) -> bool {
     app_matches(package, OTP_APPS)
 }
 
+/// Why a call needs the user's approval. The assistant gets the English
+/// sentence ([`std::fmt::Display`]); the phone shows the user the same reason
+/// in their language, from `code` (string `reason_<code>`) and `detail`.
+#[derive(Debug, PartialEq)]
+pub struct Reason {
+    pub code: &'static str,
+    /// The package or the word that triggered it, when there is one.
+    pub detail: String,
+}
+
+impl Reason {
+    pub fn new(code: &'static str, detail: &str) -> Option<Reason> {
+        Some(Reason { code, detail: detail.to_owned() })
+    }
+}
+
+impl std::fmt::Display for Reason {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let detail = &self.detail;
+        match self.code {
+            "sensitive_app" => write!(f, "{detail} is in your list of sensitive apps"),
+            "action" => write!(f, "the target looks like a \"{detail}\" action"),
+            "unidentified" => write!(f, "the target of this tap cannot be identified"),
+            "secret_field" => write!(f, "the text goes into a password, PIN or payment field"),
+            "submit" => write!(f, "the text is submitted right away"),
+            _ => write!(f, "you chose to approve every use of this tool"),
+        }
+    }
+}
+
 /// Why a screen tool call needs the user's approval, or `None`.
 ///
 /// `context` comes from the phone (`_screen_context`): `package` in front, and
 /// for actions the `target` node (`text`, `description`, `view_id`, `hint`,
 /// `password`, `identified`), found by node id or by what lies under the point.
-pub fn classify(tool: &str, args: &Value, context: &Value, sensitive_apps: &[String]) -> Option<String> {
+pub fn classify(tool: &str, args: &Value, context: &Value, sensitive_apps: &[String]) -> Option<Reason> {
     let package = context["package"].as_str().unwrap_or_default();
     if app_matches(package, sensitive_apps) {
-        return Some(format!("{package} is in your list of sensitive apps"));
+        return Reason::new("sensitive_app", package);
     }
     let target = &context["target"];
     let said = ["text", "description", "view_id", "hint"].map(|k| target[k].as_str().unwrap_or_default()).join(" ");
     match tool {
         "screen_type" => {
             if target["password"] == true || find_mark(&said, SECRET_WORDS, SECRET_STARTS, SECRET_PHRASES).is_some() {
-                Some("the text goes into a password, PIN or payment field".into())
+                Reason::new("secret_field", "")
+            } else if args["submit"] == true {
+                Reason::new("submit", "")
             } else {
-                (args["submit"] == true).then(|| "the text is submitted right away".into())
+                None
             }
         }
         "screen_tap" | "screen_swipe" => match find_mark(&said, &[], ACTION_STARTS, ACTION_PHRASES) {
-            Some(mark) => Some(format!("the target looks like a \"{mark}\" action")),
+            Some(mark) => Reason::new("action", mark),
             // A swipe on an unnamed area is a scroll; a tap on one could be anything.
-            None => (tool == "screen_tap" && target["identified"] != true).then(|| "the target of this tap cannot be identified".into()),
+            None if tool == "screen_tap" && target["identified"] != true => Reason::new("unidentified", ""),
+            None => None,
         },
         _ => None,
     }
@@ -188,7 +221,7 @@ mod tests {
 
     use super::*;
 
-    fn ask(tool: &str, args: Value, package: &str, target: Value) -> Option<String> {
+    fn ask(tool: &str, args: Value, package: &str, target: Value) -> Option<Reason> {
         let apps: Vec<String> = SENSITIVE_APPS.iter().map(|s| s.to_string()).collect();
         classify(tool, &args, &json!({ "package": package, "target": target }), &apps)
     }

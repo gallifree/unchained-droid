@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
   Copyright (C) 2026 Gallifree
@@ -6,6 +7,133 @@
   SPDX-License-Identifier: GPL-3.0-only
 -->
 <resources>
-    <string name="app_name">Unchained Droid</string>
-    <string name="accessibility_description">Lets the AI assistants you connected to Unchained Droid read the screen and tap, type and swipe in any app. It only acts while \"Screen control\" is on in Unchained Droid, asks for your approval in the apps you listed as sensitive, and never reads password fields.</string>
+    <string name="app_name" translatable="false">Unchained Droid</string>
+
+    <!-- ui -->
+    <string name="heading_server">Server</string>
+    <string name="mcp_server">MCP server</string>
+    <string name="status_running">Running on %1$s</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="server_error">Cannot start on port %1$s: %2$s</string>
+    <string name="port">Port</string>
+    <string name="apply">Apply</string>
+    <string name="port_invalid">The port must be between 1024 and 65535</string>
+    <string name="token_note">Access token. Every request must carry it.</string>
+    <string name="copy_token">Copy token</string>
+    <string name="new_token">New token</string>
+    <string name="new_token_confirm">Replace the token? Assistants using the current one lose access until you give them the new one.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">Remote access</string>
+    <string name="tunnel_switch">Public URL through Exposr</string>
+    <string name="tunnel_off">Off: the server can only be reached from this phone.</string>
+    <string name="tunnel_starts">Starts with the server.</string>
+    <string name="tunnel_connecting">Connecting…</string>
+    <string name="tunnel_rotating">Getting a new URL…</string>
+    <string name="tunnel_unavailable">Tunnel unavailable (%1$s). Retrying in 30 s…</string>
+    <string name="tunnel_running">Tunnel running.</string>
+    <string name="tunnel_error">Tunnel error: %1$s</string>
+    <string name="tunnel_port_mismatch">This Exposr server forwards phone tunnels to port %1$s, not %2$s. Set the port to %1$s here, or update Exposr.</string>
+    <string name="copy_url">Copy connector URL</string>
+    <string name="tunnel_not_running">The tunnel is not running</string>
+    <string name="new_url">New URL</string>
+    <string name="new_url_confirm">Replace the public URL? The current one stops working.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">Screen control</string>
+    <string name="screen_switch">Let assistants see and control the screen</string>
+    <string name="screen_note">Turns on the screen tools: reading the screen, screenshots, taps, typing and swipes in any app. Requires the Accessibility service below. A notification is shown while an assistant uses the screen. Password fields are never read.</string>
+    <string name="sensitive_note">Sensitive apps: you are asked on this phone before an assistant reads or acts in an app whose package name contains one of these words (one per line).</string>
+    <string name="save_list">Save list</string>
+    <string name="saved">Saved</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">Permissions</string>
+    <string name="grant">Grant</string>
+    <string name="heading_audit">Audit log</string>
+    <string name="audit_empty">No tool call yet.</string>
+    <string name="replace">Replace</string>
+    <string name="ask_never">Ask: never</string>
+    <string name="ask_auto">Ask: auto</string>
+    <string name="ask_always">Ask: always</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_overlay_why">Lets the server open apps, alarms and settings screens while it runs in the background. Nothing is drawn over other apps.</string>
+    <string name="perm_contacts">Contacts</string>
+    <string name="perm_contacts_why">Search and read contacts.</string>
+    <string name="perm_calendar">Calendar</string>
+    <string name="perm_calendar_why">List and create events.</string>
+    <string name="perm_notification_listener">Notification access</string>
+    <string name="perm_notification_listener_why">List the notifications currently shown.</string>
+    <string name="perm_accessibility">Accessibility service</string>
+    <string name="perm_accessibility_why">Read the screen and tap, type and swipe in any app. Only used while screen control is on.</string>
+    <string name="perm_post_notifications">Show notifications</string>
+    <string name="perm_post_notifications_why">Needed to ask for your approval: sensitive actions are refused without it.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP server running: AI assistants can use this phone</string>
+    <string name="channel_approvals">Approval requests</string>
+    <string name="notif_screen_title">An AI assistant is using your screen</string>
+    <string name="notif_screen_text">Last action: %1$s. Turn off Screen control in Unchained Droid to stop it.</string>
+    <string name="accessibility_description">Lets the AI assistants you connected to Unchained Droid read the screen and tap, type and swipe in any app. It only acts while Screen control is on in Unchained Droid, asks for your approval in sensitive apps, and never reads password fields.</string>
+
+    <!-- approval -->
+    <string name="approve">Approve</string>
+    <string name="deny">Deny</string>
+    <string name="approval_title">Allow “%1$s”?</string>
+    <string name="approval_why">Why: %1$s</string>
+    <string name="approval_app">App: %1$s</string>
+    <string name="approval_target">Target: %1$s</string>
+    <string name="approval_text">Text to type: %1$s</string>
+    <string name="approval_submit">The text will then be submitted.</string>
+    <string name="approval_arguments">Details: %1$s</string>
+    <string name="reason_sensitive_app">%1$s is in your list of sensitive apps</string>
+    <string name="reason_action">the target looks like a “%1$s” action</string>
+    <string name="reason_unidentified">the target of this tap cannot be identified</string>
+    <string name="reason_secret_field">the text goes into a password, PIN or payment field</string>
+    <string name="reason_submit">the text is submitted right away</string>
+    <string name="reason_always">you chose to approve every use of this tool</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">Alarms and timers</string>
+    <string name="group_apps">Apps</string>
+    <string name="group_contacts">Contacts</string>
+    <string name="group_calendar">Calendar</string>
+    <string name="group_device">Device</string>
+    <string name="group_clipboard">Clipboard</string>
+    <string name="group_notifications">Notifications</string>
+    <string name="group_settings">Settings</string>
+    <string name="group_screen">Screen</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">Create alarm</string>
+    <string name="tool_alarm_list">Next alarm</string>
+    <string name="tool_alarm_dismiss">Dismiss alarm</string>
+    <string name="tool_timer_create">Start timer</string>
+    <string name="tool_timer_dismiss">Dismiss timer</string>
+    <string name="tool_apps_list">List apps</string>
+    <string name="tool_apps_launch">Launch app</string>
+    <string name="tool_contacts_search">Search contacts</string>
+    <string name="tool_contacts_get">Contact details</string>
+    <string name="tool_calendar_list_calendars">List calendars</string>
+    <string name="tool_calendar_list_events">List events</string>
+    <string name="tool_calendar_create_event">Create event</string>
+    <string name="tool_device_battery">Battery</string>
+    <string name="tool_device_flashlight">Flashlight</string>
+    <string name="tool_device_get_volume">Read volume</string>
+    <string name="tool_device_set_volume">Set volume</string>
+    <string name="tool_device_set_ringer_mode">Set ringer mode</string>
+    <string name="tool_clipboard_read">Read clipboard</string>
+    <string name="tool_clipboard_write">Write clipboard</string>
+    <string name="tool_notifications_list">List notifications</string>
+    <string name="tool_settings_open">Open settings panel</string>
+    <string name="tool_screen_read">Read screen</string>
+    <string name="tool_screen_screenshot">Screenshot</string>
+    <string name="tool_screen_tap">Tap</string>
+    <string name="tool_screen_type">Type text</string>
+    <string name="tool_screen_scroll">Scroll</string>
+    <string name="tool_screen_swipe">Swipe</string>
+    <string name="tool_screen_global_action">System navigation</string>
+    <string name="tool_screen_wait">Wait for screen</string>
 </resources>

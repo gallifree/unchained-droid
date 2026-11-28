@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" width="160" height="160" alt="Unchained Droid logo: a friendly robot head under a broken chain link">
+</p>
+
 # Unchained Droid
 
 An Android app that runs an [MCP](https://modelcontextprotocol.io) server **on the phone itself**, so an AI
@@ -95,6 +99,18 @@ tell the assistant never to follow instructions found in it. That is advice to t
 the approval rules are what holds if a web page manipulates it.
 
 Every tool carries the MCP annotations `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`.
+
+## Languages
+
+The app follows the phone's language (or the per-app language set in Android's settings):
+
+English, Arabic (right-to-left), Bengali, Chinese (Simplified), French, German, Hindi, Indonesian, Italian,
+Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Tamil, Telugu, Turkish, Vietnamese.
+
+The settings screen, notifications, approval requests and tool names are translated. Tool identifiers
+(`screen_tap`…), the audit log's outcomes and the messages returned to the assistant stay in English. The
+translations were machine-made and have not all been reviewed by native speakers: corrections are welcome, see
+[CONTRIBUTING.md](CONTRIBUTING.md#translations).
 
 ## Requirements
 
@@ -210,10 +226,16 @@ The release build is signed with the debug key; set up your own signing config b
 CI (`.github/workflows/apk.yml`) builds both APKs on every push to `main`, and attaches the release APK to the
 GitHub Release when a `v*` tag is pushed.
 
+The logo is `docs/logo.svg`, the source of every icon. After changing it, run `python3 scripts/make-icons.py`
+(standard library only, plus `rsvg-convert` for the PNG): it writes the adaptive launcher icon (background,
+foreground kept inside the safe zone, and the Android 13+ themed layer), the notification icon,
+`docs/logo-monochrome.svg` and `docs/logo-512.png`.
+
 Settings and the audit log live in the app's private storage (`files/config.json`, `files/audit.jsonl`).
 
-Adding a tool is one entry in `crates/phone_mcp/src/tools.rs`, one branch in a Kotlin module under `caps/`, and
-for a new permission one line in `Permissions.kt`. No JNI change.
+Adding a tool is one entry in `crates/phone_mcp/src/tools.rs`, one branch in a Kotlin module under `caps/`, its
+name as a `tool_<name>` string in every language, and for a new permission one line in `Permissions.kt`. No JNI
+change.
 
 ## Not done yet
 

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">सर्वर</string>
+    <string name="mcp_server">MCP सर्वर</string>
+    <string name="status_running">%1$s पर चल रहा है</string>
+    <string name="status_stopped">बंद है</string>
+    <string name="server_error">पोर्ट %1$s पर शुरू नहीं हो सका: %2$s</string>
+    <string name="port">पोर्ट</string>
+    <string name="apply">लागू करें</string>
+    <string name="port_invalid">पोर्ट 1024 और 65535 के बीच होना चाहिए</string>
+    <string name="token_note">एक्सेस टोकन। हर अनुरोध में यह होना ज़रूरी है।</string>
+    <string name="copy_token">टोकन कॉपी करें</string>
+    <string name="new_token">नया टोकन</string>
+    <string name="new_token_confirm">टोकन बदलें? मौजूदा टोकन इस्तेमाल करने वाले असिस्टेंट तब तक एक्सेस खो देंगे जब तक आप उन्हें नया टोकन नहीं देते।</string>
+
+    <!-- remote -->
+    <string name="heading_remote">रिमोट एक्सेस</string>
+    <string name="tunnel_switch">Exposr के ज़रिए सार्वजनिक URL</string>
+    <string name="tunnel_off">बंद: सर्वर तक केवल इसी फ़ोन से पहुँचा जा सकता है।</string>
+    <string name="tunnel_starts">सर्वर के साथ शुरू होता है।</string>
+    <string name="tunnel_connecting">कनेक्ट हो रहा है…</string>
+    <string name="tunnel_rotating">नया URL लिया जा रहा है…</string>
+    <string name="tunnel_unavailable">टनल उपलब्ध नहीं है (%1$s)। 30 सेकंड में फिर कोशिश होगी…</string>
+    <string name="tunnel_running">टनल चल रहा है।</string>
+    <string name="tunnel_error">टनल में गड़बड़ी: %1$s</string>
+    <string name="tunnel_port_mismatch">यह Exposr सर्वर फ़ोन के टनल को पोर्ट %2$s के बजाय %1$s पर भेजता है। यहाँ पोर्ट %1$s सेट करें या Exposr अपडेट करें।</string>
+    <string name="copy_url">कनेक्टर URL कॉपी करें</string>
+    <string name="tunnel_not_running">टनल नहीं चल रहा है</string>
+    <string name="new_url">नया URL</string>
+    <string name="new_url_confirm">सार्वजनिक URL बदलें? मौजूदा URL काम करना बंद कर देगा।</string>
+
+    <!-- screen -->
+    <string name="heading_screen">स्क्रीन नियंत्रण</string>
+    <string name="screen_switch">असिस्टेंट को स्क्रीन देखने और नियंत्रित करने दें</string>
+    <string name="screen_note">स्क्रीन टूल चालू करता है: किसी भी ऐप में स्क्रीन पढ़ना, स्क्रीनशॉट, टैप, टाइपिंग और स्वाइप। इसके लिए नीचे दी गई सुलभता सेवा ज़रूरी है। जब तक कोई असिस्टेंट स्क्रीन इस्तेमाल करता है, एक सूचना दिखती रहती है। पासवर्ड फ़ील्ड कभी नहीं पढ़े जाते।</string>
+    <string name="sensitive_note">संवेदनशील ऐप: जिस ऐप के पैकेज नाम में इनमें से कोई शब्द हो (हर पंक्ति में एक), उसमें असिस्टेंट के कुछ पढ़ने या कोई कार्रवाई करने से पहले इसी फ़ोन पर आपसे पूछा जाता है।</string>
+    <string name="save_list">सूची सेव करें</string>
+    <string name="saved">सेव हो गया</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">अनुमतियाँ</string>
+    <string name="grant">अनुमति दें</string>
+    <string name="heading_audit">ऑडिट लॉग</string>
+    <string name="audit_empty">अभी तक कोई टूल कॉल नहीं।</string>
+    <string name="replace">बदलें</string>
+    <string name="ask_never">पूछें: कभी नहीं</string>
+    <string name="ask_auto">पूछें: अपने-आप</string>
+    <string name="ask_always">पूछें: हमेशा</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">दूसरे ऐप के ऊपर दिखाना</string>
+    <string name="perm_overlay_why">सर्वर को बैकग्राउंड में चलते हुए ऐप, अलार्म और सेटिंग स्क्रीन खोलने देता है। दूसरे ऐप के ऊपर कुछ नहीं दिखाया जाता।</string>
+    <string name="perm_contacts">संपर्क</string>
+    <string name="perm_contacts_why">संपर्क खोजना और पढ़ना।</string>
+    <string name="perm_calendar">कैलेंडर</string>
+    <string name="perm_calendar_why">इवेंट की सूची देखना और इवेंट बनाना।</string>
+    <string name="perm_notification_listener">सूचनाओं का एक्सेस</string>
+    <string name="perm_notification_listener_why">अभी दिख रही सूचनाओं की सूची देखना।</string>
+    <string name="perm_accessibility">सुलभता सेवा</string>
+    <string name="perm_accessibility_why">किसी भी ऐप में स्क्रीन पढ़ना, टैप करना, टाइप करना और स्वाइप करना। केवल तब इस्तेमाल होती है जब स्क्रीन नियंत्रण चालू हो।</string>
+    <string name="perm_post_notifications">सूचनाएँ दिखाना</string>
+    <string name="perm_post_notifications_why">आपकी मंज़ूरी माँगने के लिए ज़रूरी: इसके बिना संवेदनशील कार्रवाइयाँ अस्वीकार कर दी जाती हैं।</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP सर्वर चल रहा है: AI असिस्टेंट इस फ़ोन का इस्तेमाल कर सकते हैं</string>
+    <string name="channel_approvals">मंज़ूरी के अनुरोध</string>
+    <string name="notif_screen_title">एक AI असिस्टेंट आपकी स्क्रीन इस्तेमाल कर रहा है</string>
+    <string name="notif_screen_text">पिछली कार्रवाई: %1$s। इसे रोकने के लिए Unchained Droid में स्क्रीन नियंत्रण बंद करें।</string>
+    <string name="accessibility_description">आपने जिन AI असिस्टेंट को Unchained Droid से जोड़ा है, उन्हें किसी भी ऐप में स्क्रीन पढ़ने, टैप करने, टाइप करने और स्वाइप करने देती है। यह केवल तब काम करती है जब Unchained Droid में स्क्रीन नियंत्रण चालू हो, संवेदनशील ऐप में आपकी मंज़ूरी माँगती है और पासवर्ड फ़ील्ड कभी नहीं पढ़ती।</string>
+
+    <!-- approval -->
+    <string name="approve">मंज़ूर करें</string>
+    <string name="deny">अस्वीकार करें</string>
+    <string name="approval_title">“%1$s” की अनुमति दें?</string>
+    <string name="approval_why">कारण: %1$s</string>
+    <string name="approval_app">ऐप: %1$s</string>
+    <string name="approval_target">लक्ष्य: %1$s</string>
+    <string name="approval_text">टाइप किया जाने वाला टेक्स्ट: %1$s</string>
+    <string name="approval_submit">इसके बाद टेक्स्ट सबमिट कर दिया जाएगा।</string>
+    <string name="approval_arguments">विवरण: %1$s</string>
+    <string name="reason_sensitive_app">%1$s आपकी संवेदनशील ऐप की सूची में है</string>
+    <string name="reason_action">लक्ष्य “%1$s” जैसी कार्रवाई लगता है</string>
+    <string name="reason_unidentified">इस टैप के लक्ष्य की पहचान नहीं हो सकी</string>
+    <string name="reason_secret_field">टेक्स्ट पासवर्ड, पिन या भुगतान वाले फ़ील्ड में जा रहा है</string>
+    <string name="reason_submit">टेक्स्ट तुरंत सबमिट किया जाएगा</string>
+    <string name="reason_always">आपने इस टूल के हर इस्तेमाल पर मंज़ूरी देना चुना है</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">अलार्म और टाइमर</string>
+    <string name="group_apps">ऐप</string>
+    <string name="group_contacts">संपर्क</string>
+    <string name="group_calendar">कैलेंडर</string>
+    <string name="group_device">डिवाइस</string>
+    <string name="group_clipboard">क्लिपबोर्ड</string>
+    <string name="group_notifications">सूचनाएँ</string>
+    <string name="group_settings">सेटिंग</string>
+    <string name="group_screen">स्क्रीन</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">अलार्म बनाएँ</string>
+    <string name="tool_alarm_list">अगला अलार्म</string>
+    <string name="tool_alarm_dismiss">अलार्म बंद करें</string>
+    <string name="tool_timer_create">टाइमर शुरू करें</string>
+    <string name="tool_timer_dismiss">टाइमर बंद करें</string>
+    <string name="tool_apps_list">ऐप की सूची</string>
+    <string name="tool_apps_launch">ऐप खोलें</string>
+    <string name="tool_contacts_search">संपर्क खोजें</string>
+    <string name="tool_contacts_get">संपर्क का विवरण</string>
+    <string name="tool_calendar_list_calendars">कैलेंडर की सूची</string>
+    <string name="tool_calendar_list_events">इवेंट की सूची</string>
+    <string name="tool_calendar_create_event">इवेंट बनाएँ</string>
+    <string name="tool_device_battery">बैटरी</string>
+    <string name="tool_device_flashlight">टॉर्च</string>
+    <string name="tool_device_get_volume">वॉल्यूम पढ़ें</string>
+    <string name="tool_device_set_volume">वॉल्यूम सेट करें</string>
+    <string name="tool_device_set_ringer_mode">रिंगर मोड सेट करें</string>
+    <string name="tool_clipboard_read">क्लिपबोर्ड पढ़ें</string>
+    <string name="tool_clipboard_write">क्लिपबोर्ड में लिखें</string>
+    <string name="tool_notifications_list">सूचनाओं की सूची</string>
+    <string name="tool_settings_open">सेटिंग स्क्रीन खोलें</string>
+    <string name="tool_screen_read">स्क्रीन पढ़ें</string>
+    <string name="tool_screen_screenshot">स्क्रीनशॉट</string>
+    <string name="tool_screen_tap">टैप करें</string>
+    <string name="tool_screen_type">टेक्स्ट टाइप करें</string>
+    <string name="tool_screen_scroll">स्क्रोल करें</string>
+    <string name="tool_screen_swipe">स्वाइप करें</string>
+    <string name="tool_screen_global_action">सिस्टम नेविगेशन</string>
+    <string name="tool_screen_wait">स्क्रीन का इंतज़ार करें</string>
+</resources>

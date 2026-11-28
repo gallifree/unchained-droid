@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">서버</string>
+    <string name="mcp_server">MCP 서버</string>
+    <string name="status_running">%1$s에서 실행 중</string>
+    <string name="status_stopped">중지됨</string>
+    <string name="server_error">포트 %1$s에서 시작할 수 없습니다: %2$s</string>
+    <string name="port">포트</string>
+    <string name="apply">적용</string>
+    <string name="port_invalid">포트는 1024에서 65535 사이여야 합니다</string>
+    <string name="token_note">액세스 토큰. 모든 요청에 포함되어야 합니다.</string>
+    <string name="copy_token">토큰 복사</string>
+    <string name="new_token">새 토큰</string>
+    <string name="new_token_confirm">토큰을 교체할까요? 현재 토큰을 사용하는 어시스턴트는 새 토큰을 알려 줄 때까지 접근할 수 없습니다.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">원격 액세스</string>
+    <string name="tunnel_switch">Exposr를 통한 공개 URL</string>
+    <string name="tunnel_off">꺼짐: 이 휴대전화에서만 서버에 접근할 수 있습니다.</string>
+    <string name="tunnel_starts">서버와 함께 시작됩니다.</string>
+    <string name="tunnel_connecting">연결 중…</string>
+    <string name="tunnel_rotating">새 URL을 가져오는 중…</string>
+    <string name="tunnel_unavailable">터널을 사용할 수 없습니다(%1$s). 30초 후 다시 시도합니다…</string>
+    <string name="tunnel_running">터널 실행 중.</string>
+    <string name="tunnel_error">터널 오류: %1$s</string>
+    <string name="tunnel_port_mismatch">이 Exposr 서버는 휴대전화 터널을 %2$s번이 아닌 %1$s번 포트로 전달합니다. 여기에서 포트를 %1$s(으)로 설정하거나 Exposr를 업데이트하세요.</string>
+    <string name="copy_url">커넥터 URL 복사</string>
+    <string name="tunnel_not_running">터널이 실행되고 있지 않습니다</string>
+    <string name="new_url">새 URL</string>
+    <string name="new_url_confirm">공개 URL을 교체할까요? 현재 URL은 더 이상 작동하지 않습니다.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">화면 제어</string>
+    <string name="screen_switch">어시스턴트가 화면을 보고 제어하도록 허용</string>
+    <string name="screen_note">화면 도구를 켭니다: 모든 앱에서 화면 읽기, 스크린샷, 탭, 텍스트 입력, 스와이프. 아래의 접근성 서비스가 필요합니다. 어시스턴트가 화면을 사용하는 동안 알림이 표시됩니다. 비밀번호 입력란은 절대 읽지 않습니다.</string>
+    <string name="sensitive_note">민감한 앱: 패키지 이름에 다음 단어 중 하나가 포함된 앱에서 어시스턴트가 읽거나 동작하기 전에 이 휴대전화에서 승인을 요청합니다(한 줄에 하나씩).</string>
+    <string name="save_list">목록 저장</string>
+    <string name="saved">저장됨</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">권한</string>
+    <string name="grant">허용</string>
+    <string name="heading_audit">감사 로그</string>
+    <string name="audit_empty">아직 도구 호출이 없습니다.</string>
+    <string name="replace">교체</string>
+    <string name="ask_never">확인: 안 함</string>
+    <string name="ask_auto">확인: 자동</string>
+    <string name="ask_always">확인: 항상</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">다른 앱 위에 표시</string>
+    <string name="perm_overlay_why">서버가 백그라운드에서 실행되는 동안 앱, 알람, 설정 화면을 열 수 있게 합니다. 다른 앱 위에 아무것도 표시하지 않습니다.</string>
+    <string name="perm_contacts">연락처</string>
+    <string name="perm_contacts_why">연락처 검색 및 읽기.</string>
+    <string name="perm_calendar">캘린더</string>
+    <string name="perm_calendar_why">일정 목록 조회 및 만들기.</string>
+    <string name="perm_notification_listener">알림 접근</string>
+    <string name="perm_notification_listener_why">현재 표시된 알림 목록 조회.</string>
+    <string name="perm_accessibility">접근성 서비스</string>
+    <string name="perm_accessibility_why">모든 앱에서 화면 읽기, 탭, 텍스트 입력, 스와이프. 화면 제어가 켜져 있을 때만 사용됩니다.</string>
+    <string name="perm_post_notifications">알림 표시</string>
+    <string name="perm_post_notifications_why">승인을 요청하는 데 필요합니다. 이 권한이 없으면 민감한 동작이 거부됩니다.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP 서버 실행 중: AI 어시스턴트가 이 휴대전화를 사용할 수 있습니다</string>
+    <string name="channel_approvals">승인 요청</string>
+    <string name="notif_screen_title">AI 어시스턴트가 화면을 사용하고 있습니다</string>
+    <string name="notif_screen_text">마지막 동작: %1$s. 중지하려면 Unchained Droid에서 화면 제어를 끄세요.</string>
+    <string name="accessibility_description">Unchained Droid에 연결한 AI 어시스턴트가 모든 앱에서 화면을 읽고 탭, 텍스트 입력, 스와이프를 할 수 있게 합니다. Unchained Droid에서 화면 제어가 켜져 있을 때만 동작하고, 민감한 앱에서는 승인을 요청하며, 비밀번호 입력란은 절대 읽지 않습니다.</string>
+
+    <!-- approval -->
+    <string name="approve">승인</string>
+    <string name="deny">거부</string>
+    <string name="approval_title">“%1$s”을(를) 허용할까요?</string>
+    <string name="approval_why">이유: %1$s</string>
+    <string name="approval_app">앱: %1$s</string>
+    <string name="approval_target">대상: %1$s</string>
+    <string name="approval_text">입력할 텍스트: %1$s</string>
+    <string name="approval_submit">입력 후 텍스트가 제출됩니다.</string>
+    <string name="approval_arguments">세부정보: %1$s</string>
+    <string name="reason_sensitive_app">%1$s이(가) 민감한 앱 목록에 있습니다</string>
+    <string name="reason_action">대상이 “%1$s” 동작으로 보입니다</string>
+    <string name="reason_unidentified">이 탭의 대상을 식별할 수 없습니다</string>
+    <string name="reason_secret_field">텍스트가 비밀번호, PIN 또는 결제 입력란에 입력됩니다</string>
+    <string name="reason_submit">텍스트가 즉시 제출됩니다</string>
+    <string name="reason_always">이 도구를 사용할 때마다 승인하도록 설정했습니다</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">알람 및 타이머</string>
+    <string name="group_apps">앱</string>
+    <string name="group_contacts">연락처</string>
+    <string name="group_calendar">캘린더</string>
+    <string name="group_device">기기</string>
+    <string name="group_clipboard">클립보드</string>
+    <string name="group_notifications">알림</string>
+    <string name="group_settings">설정</string>
+    <string name="group_screen">화면</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">알람 만들기</string>
+    <string name="tool_alarm_list">다음 알람</string>
+    <string name="tool_alarm_dismiss">알람 해제</string>
+    <string name="tool_timer_create">타이머 시작</string>
+    <string name="tool_timer_dismiss">타이머 해제</string>
+    <string name="tool_apps_list">앱 목록</string>
+    <string name="tool_apps_launch">앱 실행</string>
+    <string name="tool_contacts_search">연락처 검색</string>
+    <string name="tool_contacts_get">연락처 세부정보</string>
+    <string name="tool_calendar_list_calendars">캘린더 목록</string>
+    <string name="tool_calendar_list_events">일정 목록</string>
+    <string name="tool_calendar_create_event">일정 만들기</string>
+    <string name="tool_device_battery">배터리</string>
+    <string name="tool_device_flashlight">손전등</string>
+    <string name="tool_device_get_volume">음량 읽기</string>
+    <string name="tool_device_set_volume">음량 설정</string>
+    <string name="tool_device_set_ringer_mode">벨소리 모드 설정</string>
+    <string name="tool_clipboard_read">클립보드 읽기</string>
+    <string name="tool_clipboard_write">클립보드에 쓰기</string>
+    <string name="tool_notifications_list">알림 목록</string>
+    <string name="tool_settings_open">설정 화면 열기</string>
+    <string name="tool_screen_read">화면 읽기</string>
+    <string name="tool_screen_screenshot">스크린샷</string>
+    <string name="tool_screen_tap">탭</string>
+    <string name="tool_screen_type">텍스트 입력</string>
+    <string name="tool_screen_scroll">스크롤</string>
+    <string name="tool_screen_swipe">스와이프</string>
+    <string name="tool_screen_global_action">시스템 탐색</string>
+    <string name="tool_screen_wait">화면 대기</string>
+</resources>

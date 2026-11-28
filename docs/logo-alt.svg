@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Unchained Droid logo, "the freed droid": a friendly robot head under a chain link broken open.
+  Alternative variant: deep indigo tile, coral head, cream chain. Not used by the app.
+
+  Single source of truth: scripts/make-icons.py derives the Android icons, the monochrome logo and
+  the 512 px PNG from the main variant (docs/logo.svg). Rules the script relies on:
+  - only <path> elements, grouped in <g id="background"> and <g id="foreground">;
+  - colours, strokes and fill-rule as attributes, no CSS, no transforms;
+  - data-mono="hole" marks a shape that the single-colour version cuts out of the shape before it.
+
+  Copyright (C) 2026 Gallifree. Part of Unchained Droid, licensed under the GNU GPL v3.0.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Unchained Droid</title>
+
+  <!-- Rounded square tile. -->
+  <g id="background">
+    <path fill="#1E1B4B" d="M112 0 H400 A112 112 0 0 1 512 112 V400 A112 112 0 0 1 400 512 H112 A112 112 0 0 1 0 400 V112 A112 112 0 0 1 112 0 Z"/>
+  </g>
+
+  <g id="foreground">
+    <!-- Broken chain link: two halves of one link, pulled apart and tilted, open ends facing each other. -->
+    <path fill="none" stroke="#FFE9D6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
+          d="M223 112 L193 116 A34 34 0 0 0 203 184 L232 179"/>
+    <path fill="none" stroke="#FFE9D6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
+          d="M307 165 L335 154 A34 34 0 0 0 309 90 L281 102"/>
+    <!-- Three sparks where the link snapped. -->
+    <path fill="none" stroke="#FFB547" stroke-width="14" stroke-linecap="round"
+          d="M257 104 L259 82 M252 156 L246 176 M268 156 L282 172"/>
+
+    <!-- Ears: small side bolts, drawn before the head so it overlaps them. -->
+    <path fill="#E0592A" d="M102 298 H108 A12 12 0 0 1 120 310 V346 A12 12 0 0 1 108 358 H102 A12 12 0 0 1 90 346 V310 A12 12 0 0 1 102 298 Z"/>
+    <path fill="#E0592A" d="M404 298 H410 A12 12 0 0 1 422 310 V346 A12 12 0 0 1 410 358 H404 A12 12 0 0 1 392 346 V310 A12 12 0 0 1 404 298 Z"/>
+    <!-- Head: a wide rounded square, no antennas. -->
+    <path fill="#FF7A45" d="M180 222 H332 A64 64 0 0 1 396 286 V358 A64 64 0 0 1 332 422 H180 A64 64 0 0 1 116 358 V286 A64 64 0 0 1 180 222 Z"/>
+    <!-- Visor: the face screen. -->
+    <path fill="#1E1B4B" data-mono="hole" d="M198 262 H314 A48 48 0 0 1 362 310 V332 A48 48 0 0 1 314 380 H198 A48 48 0 0 1 150 332 V310 A48 48 0 0 1 198 262 Z"/>
+    <!-- Happy eyes: two upward arcs. -->
+    <path fill="none" stroke="#FFE9D6" stroke-width="24" stroke-linecap="round"
+          d="M190 338 Q214 300 238 338 M274 338 Q298 300 322 338"/>
+  </g>
+</svg>

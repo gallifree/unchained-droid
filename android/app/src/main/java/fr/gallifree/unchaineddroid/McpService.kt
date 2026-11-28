@@ -24,8 +24,7 @@ import fr.gallifree.unchaineddroid.bridge.NativeBridge
 class McpService : Service() {
     override fun onCreate() {
         super.onCreate()
-        val channel = NotificationChannel(CHANNEL_ID, "MCP server", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "Shown while AI assistants can reach this phone"
+        val channel = NotificationChannel(CHANNEL_ID, getString(R.string.mcp_server), NotificationManager.IMPORTANCE_LOW).apply {
             setShowBadge(false)
         }
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
@@ -47,7 +46,7 @@ class McpService : Service() {
         NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText("MCP server running: AI assistants can use this phone")
+            .setContentText(getString(R.string.notif_server_text))
             .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             .setSilent(true)
             .setOngoing(true)

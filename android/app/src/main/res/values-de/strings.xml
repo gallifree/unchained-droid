@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">Server</string>
+    <string name="mcp_server">MCP-Server</string>
+    <string name="status_running">Läuft auf %1$s</string>
+    <string name="status_stopped">Gestoppt</string>
+    <string name="server_error">Start auf Port %1$s nicht möglich: %2$s</string>
+    <string name="port">Port</string>
+    <string name="apply">Übernehmen</string>
+    <string name="port_invalid">Der Port muss zwischen 1024 und 65535 liegen</string>
+    <string name="token_note">Zugriffstoken. Jede Anfrage muss es enthalten.</string>
+    <string name="copy_token">Token kopieren</string>
+    <string name="new_token">Neues Token</string>
+    <string name="new_token_confirm">Token ersetzen? Assistenten, die das aktuelle verwenden, verlieren den Zugriff, bis du ihnen das neue gibst.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">Fernzugriff</string>
+    <string name="tunnel_switch">Öffentliche URL über Exposr</string>
+    <string name="tunnel_off">Aus: Der Server ist nur von diesem Telefon aus erreichbar.</string>
+    <string name="tunnel_starts">Startet mit dem Server.</string>
+    <string name="tunnel_connecting">Verbindung wird hergestellt…</string>
+    <string name="tunnel_rotating">Neue URL wird abgerufen…</string>
+    <string name="tunnel_unavailable">Tunnel nicht verfügbar (%1$s). Neuer Versuch in 30 s…</string>
+    <string name="tunnel_running">Tunnel aktiv.</string>
+    <string name="tunnel_error">Tunnelfehler: %1$s</string>
+    <string name="tunnel_port_mismatch">Dieser Exposr-Server leitet Telefon-Tunnel an Port %1$s weiter, nicht an %2$s. Stelle hier Port %1$s ein oder aktualisiere Exposr.</string>
+    <string name="copy_url">Connector-URL kopieren</string>
+    <string name="tunnel_not_running">Der Tunnel ist nicht aktiv</string>
+    <string name="new_url">Neue URL</string>
+    <string name="new_url_confirm">Öffentliche URL ersetzen? Die aktuelle funktioniert dann nicht mehr.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">Bildschirmsteuerung</string>
+    <string name="screen_switch">Assistenten dürfen den Bildschirm sehen und steuern</string>
+    <string name="screen_note">Aktiviert die Bildschirm-Tools: Bildschirm lesen, Screenshots, Tippen, Texteingabe und Wischen in jeder App. Erfordert den Bedienungshilfen-Dienst unten. Solange ein Assistent den Bildschirm verwendet, wird eine Benachrichtigung angezeigt. Passwortfelder werden nie gelesen.</string>
+    <string name="sensitive_note">Sensible Apps: Du wirst auf diesem Telefon gefragt, bevor ein Assistent in einer App liest oder handelt, deren Paketname eines dieser Wörter enthält (eines pro Zeile).</string>
+    <string name="save_list">Liste speichern</string>
+    <string name="saved">Gespeichert</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">Berechtigungen</string>
+    <string name="grant">Erteilen</string>
+    <string name="heading_audit">Prüfprotokoll</string>
+    <string name="audit_empty">Noch kein Tool-Aufruf.</string>
+    <string name="replace">Ersetzen</string>
+    <string name="ask_never">Fragen: nie</string>
+    <string name="ask_auto">Fragen: auto</string>
+    <string name="ask_always">Fragen: immer</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">Über anderen Apps einblenden</string>
+    <string name="perm_overlay_why">Ermöglicht dem Server, Apps, Wecker und Einstellungsseiten zu öffnen, während er im Hintergrund läuft. Es wird nichts über anderen Apps eingeblendet.</string>
+    <string name="perm_contacts">Kontakte</string>
+    <string name="perm_contacts_why">Kontakte suchen und lesen.</string>
+    <string name="perm_calendar">Kalender</string>
+    <string name="perm_calendar_why">Termine auflisten und erstellen.</string>
+    <string name="perm_notification_listener">Benachrichtigungszugriff</string>
+    <string name="perm_notification_listener_why">Aktuell angezeigte Benachrichtigungen auflisten.</string>
+    <string name="perm_accessibility">Bedienungshilfen-Dienst</string>
+    <string name="perm_accessibility_why">Den Bildschirm lesen sowie in jeder App tippen, Text eingeben und wischen. Wird nur verwendet, solange die Bildschirmsteuerung aktiv ist.</string>
+    <string name="perm_post_notifications">Benachrichtigungen anzeigen</string>
+    <string name="perm_post_notifications_why">Nötig, um dich um Zustimmung zu bitten: Ohne sie werden sensible Aktionen abgelehnt.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP-Server läuft: KI-Assistenten können dieses Telefon verwenden</string>
+    <string name="channel_approvals">Genehmigungsanfragen</string>
+    <string name="notif_screen_title">Ein KI-Assistent verwendet deinen Bildschirm</string>
+    <string name="notif_screen_text">Letzte Aktion: %1$s. Schalte die Bildschirmsteuerung in Unchained Droid aus, um das zu beenden.</string>
+    <string name="accessibility_description">Ermöglicht den KI-Assistenten, die du mit Unchained Droid verbunden hast, den Bildschirm zu lesen sowie in jeder App zu tippen, Text einzugeben und zu wischen. Der Dienst handelt nur, solange die Bildschirmsteuerung in Unchained Droid aktiv ist, bittet in sensiblen Apps um deine Zustimmung und liest niemals Passwortfelder.</string>
+
+    <!-- approval -->
+    <string name="approve">Genehmigen</string>
+    <string name="deny">Ablehnen</string>
+    <string name="approval_title">„%1$s“ erlauben?</string>
+    <string name="approval_why">Grund: %1$s</string>
+    <string name="approval_app">App: %1$s</string>
+    <string name="approval_target">Ziel: %1$s</string>
+    <string name="approval_text">Einzugebender Text: %1$s</string>
+    <string name="approval_submit">Der Text wird anschließend abgeschickt.</string>
+    <string name="approval_arguments">Details: %1$s</string>
+    <string name="reason_sensitive_app">%1$s steht in deiner Liste sensibler Apps</string>
+    <string name="reason_action">das Ziel sieht nach einer „%1$s“-Aktion aus</string>
+    <string name="reason_unidentified">das Ziel dieses Tippens kann nicht erkannt werden</string>
+    <string name="reason_secret_field">der Text wird in ein Passwort-, PIN- oder Zahlungsfeld eingegeben</string>
+    <string name="reason_submit">der Text wird sofort abgeschickt</string>
+    <string name="reason_always">du hast festgelegt, jede Verwendung dieses Tools zu genehmigen</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">Wecker und Timer</string>
+    <string name="group_apps">Apps</string>
+    <string name="group_contacts">Kontakte</string>
+    <string name="group_calendar">Kalender</string>
+    <string name="group_device">Gerät</string>
+    <string name="group_clipboard">Zwischenablage</string>
+    <string name="group_notifications">Benachrichtigungen</string>
+    <string name="group_settings">Einstellungen</string>
+    <string name="group_screen">Bildschirm</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">Wecker erstellen</string>
+    <string name="tool_alarm_list">Nächster Wecker</string>
+    <string name="tool_alarm_dismiss">Wecker ausschalten</string>
+    <string name="tool_timer_create">Timer starten</string>
+    <string name="tool_timer_dismiss">Timer beenden</string>
+    <string name="tool_apps_list">Apps auflisten</string>
+    <string name="tool_apps_launch">App starten</string>
+    <string name="tool_contacts_search">Kontakte suchen</string>
+    <string name="tool_contacts_get">Kontaktdetails</string>
+    <string name="tool_calendar_list_calendars">Kalender auflisten</string>
+    <string name="tool_calendar_list_events">Termine auflisten</string>
+    <string name="tool_calendar_create_event">Termin erstellen</string>
+    <string name="tool_device_battery">Akku</string>
+    <string name="tool_device_flashlight">Taschenlampe</string>
+    <string name="tool_device_get_volume">Lautstärke lesen</string>
+    <string name="tool_device_set_volume">Lautstärke einstellen</string>
+    <string name="tool_device_set_ringer_mode">Klingelmodus einstellen</string>
+    <string name="tool_clipboard_read">Zwischenablage lesen</string>
+    <string name="tool_clipboard_write">In Zwischenablage schreiben</string>
+    <string name="tool_notifications_list">Benachrichtigungen auflisten</string>
+    <string name="tool_settings_open">Einstellungsseite öffnen</string>
+    <string name="tool_screen_read">Bildschirm lesen</string>
+    <string name="tool_screen_screenshot">Screenshot</string>
+    <string name="tool_screen_tap">Tippen</string>
+    <string name="tool_screen_type">Text eingeben</string>
+    <string name="tool_screen_scroll">Scrollen</string>
+    <string name="tool_screen_swipe">Wischen</string>
+    <string name="tool_screen_global_action">Systemnavigation</string>
+    <string name="tool_screen_wait">Auf Bildschirm warten</string>
+</resources>

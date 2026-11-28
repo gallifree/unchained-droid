@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">サーバー</string>
+    <string name="mcp_server">MCP サーバー</string>
+    <string name="status_running">%1$s で実行中</string>
+    <string name="status_stopped">停止中</string>
+    <string name="server_error">ポート %1$s で起動できません: %2$s</string>
+    <string name="port">ポート</string>
+    <string name="apply">適用</string>
+    <string name="port_invalid">ポートは 1024〜65535 の範囲で指定してください</string>
+    <string name="token_note">アクセストークン。すべてのリクエストに必要です。</string>
+    <string name="copy_token">トークンをコピー</string>
+    <string name="new_token">新しいトークン</string>
+    <string name="new_token_confirm">トークンを置き換えますか？現在のトークンを使用しているアシスタントは、新しいトークンを渡すまでアクセスできなくなります。</string>
+
+    <!-- remote -->
+    <string name="heading_remote">リモートアクセス</string>
+    <string name="tunnel_switch">Exposr 経由の公開 URL</string>
+    <string name="tunnel_off">オフ: サーバーにはこのスマートフォンからのみアクセスできます。</string>
+    <string name="tunnel_starts">サーバーと同時に開始します。</string>
+    <string name="tunnel_connecting">接続中…</string>
+    <string name="tunnel_rotating">新しい URL を取得中…</string>
+    <string name="tunnel_unavailable">トンネルを利用できません（%1$s）。30 秒後に再試行します…</string>
+    <string name="tunnel_running">トンネル稼働中。</string>
+    <string name="tunnel_error">トンネルエラー: %1$s</string>
+    <string name="tunnel_port_mismatch">この Exposr サーバーはスマートフォンのトンネルを %2$s ではなくポート %1$s に転送します。ここでポートを %1$s に設定するか、Exposr を更新してください。</string>
+    <string name="copy_url">コネクタ URL をコピー</string>
+    <string name="tunnel_not_running">トンネルは稼働していません</string>
+    <string name="new_url">新しい URL</string>
+    <string name="new_url_confirm">公開 URL を置き換えますか？現在の URL は使えなくなります。</string>
+
+    <!-- screen -->
+    <string name="heading_screen">画面操作</string>
+    <string name="screen_switch">アシスタントに画面の閲覧と操作を許可する</string>
+    <string name="screen_note">画面ツールを有効にします: あらゆるアプリでの画面の読み取り、スクリーンショット、タップ、文字入力、スワイプ。下のユーザー補助サービスが必要です。アシスタントが画面を使用している間は通知が表示されます。パスワード欄が読み取られることはありません。</string>
+    <string name="sensitive_note">機密アプリ: パッケージ名に次のいずれかの語を含むアプリでアシスタントが読み取りや操作を行う前に、このスマートフォンで確認を求めます（1 行に 1 語）。</string>
+    <string name="save_list">リストを保存</string>
+    <string name="saved">保存しました</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">権限</string>
+    <string name="grant">許可</string>
+    <string name="heading_audit">監査ログ</string>
+    <string name="audit_empty">ツールの呼び出しはまだありません。</string>
+    <string name="replace">置き換える</string>
+    <string name="ask_never">確認: しない</string>
+    <string name="ask_auto">確認: 自動</string>
+    <string name="ask_always">確認: 常に</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">他のアプリの上に重ねて表示</string>
+    <string name="perm_overlay_why">サーバーがバックグラウンドで動作中に、アプリ、アラーム、設定画面を開けるようにします。他のアプリの上には何も表示されません。</string>
+    <string name="perm_contacts">連絡先</string>
+    <string name="perm_contacts_why">連絡先の検索と読み取り。</string>
+    <string name="perm_calendar">カレンダー</string>
+    <string name="perm_calendar_why">予定の一覧表示と作成。</string>
+    <string name="perm_notification_listener">通知へのアクセス</string>
+    <string name="perm_notification_listener_why">現在表示されている通知の一覧表示。</string>
+    <string name="perm_accessibility">ユーザー補助サービス</string>
+    <string name="perm_accessibility_why">あらゆるアプリでの画面の読み取り、タップ、文字入力、スワイプ。画面操作がオンの間だけ使用されます。</string>
+    <string name="perm_post_notifications">通知の表示</string>
+    <string name="perm_post_notifications_why">承認を求めるために必要です。これがないと、機密性の高い操作は拒否されます。</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP サーバー稼働中: AI アシスタントがこのスマートフォンを使用できます</string>
+    <string name="channel_approvals">承認リクエスト</string>
+    <string name="notif_screen_title">AI アシスタントが画面を使用しています</string>
+    <string name="notif_screen_text">直前の操作: %1$s。止めるには Unchained Droid で画面操作をオフにしてください。</string>
+    <string name="accessibility_description">Unchained Droid に接続した AI アシスタントが、あらゆるアプリで画面の読み取り、タップ、文字入力、スワイプを行えるようにします。Unchained Droid で画面操作がオンの間だけ動作し、機密アプリでは承認を求め、パスワード欄は決して読み取りません。</string>
+
+    <!-- approval -->
+    <string name="approve">承認</string>
+    <string name="deny">拒否</string>
+    <string name="approval_title">「%1$s」を許可しますか？</string>
+    <string name="approval_why">理由: %1$s</string>
+    <string name="approval_app">アプリ: %1$s</string>
+    <string name="approval_target">対象: %1$s</string>
+    <string name="approval_text">入力するテキスト: %1$s</string>
+    <string name="approval_submit">その後、テキストが送信されます。</string>
+    <string name="approval_arguments">詳細: %1$s</string>
+    <string name="reason_sensitive_app">%1$s は機密アプリのリストに含まれています</string>
+    <string name="reason_action">対象は「%1$s」の操作のようです</string>
+    <string name="reason_unidentified">このタップの対象を特定できません</string>
+    <string name="reason_secret_field">テキストはパスワード、PIN、または支払い情報の欄に入力されます</string>
+    <string name="reason_submit">テキストはすぐに送信されます</string>
+    <string name="reason_always">このツールの使用を毎回承認する設定になっています</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">アラームとタイマー</string>
+    <string name="group_apps">アプリ</string>
+    <string name="group_contacts">連絡先</string>
+    <string name="group_calendar">カレンダー</string>
+    <string name="group_device">デバイス</string>
+    <string name="group_clipboard">クリップボード</string>
+    <string name="group_notifications">通知</string>
+    <string name="group_settings">設定</string>
+    <string name="group_screen">画面</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">アラームを作成</string>
+    <string name="tool_alarm_list">次のアラーム</string>
+    <string name="tool_alarm_dismiss">アラームを解除</string>
+    <string name="tool_timer_create">タイマーを開始</string>
+    <string name="tool_timer_dismiss">タイマーを解除</string>
+    <string name="tool_apps_list">アプリの一覧</string>
+    <string name="tool_apps_launch">アプリを起動</string>
+    <string name="tool_contacts_search">連絡先を検索</string>
+    <string name="tool_contacts_get">連絡先の詳細</string>
+    <string name="tool_calendar_list_calendars">カレンダーの一覧</string>
+    <string name="tool_calendar_list_events">予定の一覧</string>
+    <string name="tool_calendar_create_event">予定を作成</string>
+    <string name="tool_device_battery">バッテリー</string>
+    <string name="tool_device_flashlight">ライト</string>
+    <string name="tool_device_get_volume">音量を取得</string>
+    <string name="tool_device_set_volume">音量を設定</string>
+    <string name="tool_device_set_ringer_mode">着信モードを設定</string>
+    <string name="tool_clipboard_read">クリップボードを読み取る</string>
+    <string name="tool_clipboard_write">クリップボードに書き込む</string>
+    <string name="tool_notifications_list">通知の一覧</string>
+    <string name="tool_settings_open">設定画面を開く</string>
+    <string name="tool_screen_read">画面を読み取る</string>
+    <string name="tool_screen_screenshot">スクリーンショット</string>
+    <string name="tool_screen_tap">タップ</string>
+    <string name="tool_screen_type">テキストを入力</string>
+    <string name="tool_screen_scroll">スクロール</string>
+    <string name="tool_screen_swipe">スワイプ</string>
+    <string name="tool_screen_global_action">システムナビゲーション</string>
+    <string name="tool_screen_wait">画面を待機</string>
+</resources>

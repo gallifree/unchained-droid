@@ -23,15 +23,15 @@ import fr.gallifree.unchaineddroid.caps.ScreenService
  * (`crates/phone_mcp/src/tools.rs`) names in `permission`.
  */
 object Permissions {
-    class Item(val key: String, val label: String, val why: String, val runtime: List<String> = emptyList())
+    class Item(val key: String, val label: Int, val why: Int, val runtime: List<String> = emptyList())
 
     val items = listOf(
-        Item("overlay", "Display over other apps", "Lets the server open apps, alarms and settings screens while it runs in the background. Nothing is drawn over other apps."),
-        Item("contacts", "Contacts", "Search and read contacts.", listOf(Manifest.permission.READ_CONTACTS)),
-        Item("calendar", "Calendar", "List and create events.", listOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)),
-        Item("notification_listener", "Notification access", "List the notifications currently shown."),
-        Item("accessibility", "Accessibility service", "Read the screen and tap, type and swipe in any app (screen tools). Only used while screen control is on."),
-        Item("post_notifications", "Show notifications", "Needed to ask for your approval: sensitive actions are refused without it. Also shows the \"server running\" notification.", listOf(Manifest.permission.POST_NOTIFICATIONS)),
+        Item("overlay", R.string.perm_overlay, R.string.perm_overlay_why),
+        Item("contacts", R.string.perm_contacts, R.string.perm_contacts_why, listOf(Manifest.permission.READ_CONTACTS)),
+        Item("calendar", R.string.perm_calendar, R.string.perm_calendar_why, listOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)),
+        Item("notification_listener", R.string.perm_notification_listener, R.string.perm_notification_listener_why),
+        Item("accessibility", R.string.perm_accessibility, R.string.perm_accessibility_why),
+        Item("post_notifications", R.string.perm_post_notifications, R.string.perm_post_notifications_why, listOf(Manifest.permission.POST_NOTIFICATIONS)),
     )
 
     fun status(context: Context): Map<String, Boolean> = items.associate { item ->

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">சேவையகம்</string>
+    <string name="mcp_server">MCP சேவையகம்</string>
+    <string name="status_running">%1$s இல் இயங்குகிறது</string>
+    <string name="status_stopped">நிறுத்தப்பட்டது</string>
+    <string name="server_error">போர்ட் %1$s இல் தொடங்க முடியவில்லை: %2$s</string>
+    <string name="port">போர்ட்</string>
+    <string name="apply">பயன்படுத்து</string>
+    <string name="port_invalid">போர்ட் 1024 முதல் 65535 வரை இருக்க வேண்டும்</string>
+    <string name="token_note">அணுகல் டோக்கன். ஒவ்வொரு கோரிக்கையிலும் இது இருக்க வேண்டும்.</string>
+    <string name="copy_token">டோக்கனை நகலெடு</string>
+    <string name="new_token">புதிய டோக்கன்</string>
+    <string name="new_token_confirm">டோக்கனை மாற்றவா? தற்போதைய டோக்கனைப் பயன்படுத்தும் உதவியாளர்கள், புதியதை நீங்கள் வழங்கும் வரை அணுகலை இழப்பார்கள்.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">தொலைநிலை அணுகல்</string>
+    <string name="tunnel_switch">Exposr வழியாகப் பொது URL</string>
+    <string name="tunnel_off">முடக்கப்பட்டுள்ளது: இந்த மொபைலிலிருந்து மட்டுமே சேவையகத்தை அணுக முடியும்.</string>
+    <string name="tunnel_starts">சேவையகத்துடன் தொடங்கும்.</string>
+    <string name="tunnel_connecting">இணைக்கிறது…</string>
+    <string name="tunnel_rotating">புதிய URL பெறப்படுகிறது…</string>
+    <string name="tunnel_unavailable">டனல் கிடைக்கவில்லை (%1$s). 30 வினாடிகளில் மீண்டும் முயலும்…</string>
+    <string name="tunnel_running">டனல் இயங்குகிறது.</string>
+    <string name="tunnel_error">டனல் பிழை: %1$s</string>
+    <string name="tunnel_port_mismatch">இந்த Exposr சேவையகம் மொபைல் டனல்களை %2$s க்குப் பதிலாக போர்ட் %1$s க்கு அனுப்புகிறது. இங்கே போர்ட்டை %1$s என அமைக்கவும் அல்லது Exposr ஐப் புதுப்பிக்கவும்.</string>
+    <string name="copy_url">இணைப்பான் URL ஐ நகலெடு</string>
+    <string name="tunnel_not_running">டனல் இயங்கவில்லை</string>
+    <string name="new_url">புதிய URL</string>
+    <string name="new_url_confirm">பொது URL ஐ மாற்றவா? தற்போதைய URL வேலை செய்யாது.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">திரைக் கட்டுப்பாடு</string>
+    <string name="screen_switch">உதவியாளர்கள் திரையைப் பார்க்கவும் கட்டுப்படுத்தவும் அனுமதி</string>
+    <string name="screen_note">திரைக் கருவிகளை இயக்குகிறது: எந்த ஆப்ஸிலும் திரையைப் படித்தல், ஸ்கிரீன்ஷாட், தட்டுதல், தட்டச்சு மற்றும் ஸ்வைப். கீழே உள்ள அணுகல்தன்மைச் சேவை தேவை. உதவியாளர் திரையைப் பயன்படுத்தும்போது ஓர் அறிவிப்பு காட்டப்படும். கடவுச்சொல் புலங்கள் ஒருபோதும் படிக்கப்படாது.</string>
+    <string name="sensitive_note">முக்கியமான ஆப்ஸ்: பேக்கேஜ் பெயரில் இந்தச் சொற்களில் ஒன்று உள்ள ஆப்ஸில் (ஒரு வரிக்கு ஒன்று) உதவியாளர் படிப்பதற்கோ செயல்படுவதற்கோ முன், இந்த மொபைலிலேயே உங்கள் ஒப்புதல் கேட்கப்படும்.</string>
+    <string name="save_list">பட்டியலைச் சேமி</string>
+    <string name="saved">சேமிக்கப்பட்டது</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">அனுமதிகள்</string>
+    <string name="grant">அனுமதி வழங்கு</string>
+    <string name="heading_audit">தணிக்கைப் பதிவு</string>
+    <string name="audit_empty">இதுவரை கருவி அழைப்பு எதுவும் இல்லை.</string>
+    <string name="replace">மாற்று</string>
+    <string name="ask_never">கேள்: ஒருபோதும் இல்லை</string>
+    <string name="ask_auto">கேள்: தானாக</string>
+    <string name="ask_always">கேள்: எப்போதும்</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">பிற ஆப்ஸின் மேலே காட்டுதல்</string>
+    <string name="perm_overlay_why">சேவையகம் பின்னணியில் இயங்கும்போது ஆப்ஸ், அலாரங்கள் மற்றும் அமைப்புத் திரைகளைத் திறக்க அனுமதிக்கிறது. பிற ஆப்ஸின் மேல் எதுவும் வரையப்படாது.</string>
+    <string name="perm_contacts">தொடர்புகள்</string>
+    <string name="perm_contacts_why">தொடர்புகளைத் தேடுதல் மற்றும் படித்தல்.</string>
+    <string name="perm_calendar">கேலெண்டர்</string>
+    <string name="perm_calendar_why">நிகழ்வுகளைப் பட்டியலிடுதல் மற்றும் உருவாக்குதல்.</string>
+    <string name="perm_notification_listener">அறிவிப்பு அணுகல்</string>
+    <string name="perm_notification_listener_why">தற்போது காட்டப்படும் அறிவிப்புகளைப் பட்டியலிடுதல்.</string>
+    <string name="perm_accessibility">அணுகல்தன்மைச் சேவை</string>
+    <string name="perm_accessibility_why">எந்த ஆப்ஸிலும் திரையைப் படித்தல், தட்டுதல், தட்டச்சு செய்தல் மற்றும் ஸ்வைப் செய்தல். திரைக் கட்டுப்பாடு இயக்கத்தில் இருக்கும்போது மட்டுமே பயன்படுத்தப்படும்.</string>
+    <string name="perm_post_notifications">அறிவிப்புகளைக் காட்டுதல்</string>
+    <string name="perm_post_notifications_why">உங்கள் ஒப்புதலைக் கேட்கத் தேவை: இது இல்லாவிட்டால் முக்கியமான செயல்கள் நிராகரிக்கப்படும்.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP சேவையகம் இயங்குகிறது: AI உதவியாளர்கள் இந்த மொபைலைப் பயன்படுத்தலாம்</string>
+    <string name="channel_approvals">ஒப்புதல் கோரிக்கைகள்</string>
+    <string name="notif_screen_title">ஒரு AI உதவியாளர் உங்கள் திரையைப் பயன்படுத்துகிறது</string>
+    <string name="notif_screen_text">கடைசிச் செயல்: %1$s. நிறுத்த, Unchained Droid இல் திரைக் கட்டுப்பாட்டை முடக்கவும்.</string>
+    <string name="accessibility_description">Unchained Droid உடன் நீங்கள் இணைத்த AI உதவியாளர்கள் எந்த ஆப்ஸிலும் திரையைப் படிக்கவும், தட்டவும், தட்டச்சு செய்யவும், ஸ்வைப் செய்யவும் அனுமதிக்கிறது. Unchained Droid இல் திரைக் கட்டுப்பாடு இயக்கத்தில் இருக்கும்போது மட்டுமே இது செயல்படும், முக்கியமான ஆப்ஸில் உங்கள் ஒப்புதலைக் கேட்கும், கடவுச்சொல் புலங்களை ஒருபோதும் படிக்காது.</string>
+
+    <!-- approval -->
+    <string name="approve">ஒப்புக்கொள்</string>
+    <string name="deny">மறு</string>
+    <string name="approval_title">“%1$s” ஐ அனுமதிக்கவா?</string>
+    <string name="approval_why">காரணம்: %1$s</string>
+    <string name="approval_app">ஆப்ஸ்: %1$s</string>
+    <string name="approval_target">இலக்கு: %1$s</string>
+    <string name="approval_text">தட்டச்சு செய்யப்படும் உரை: %1$s</string>
+    <string name="approval_submit">அதன் பிறகு உரை சமர்ப்பிக்கப்படும்.</string>
+    <string name="approval_arguments">விவரங்கள்: %1$s</string>
+    <string name="reason_sensitive_app">%1$s உங்கள் முக்கியமான ஆப்ஸ் பட்டியலில் உள்ளது</string>
+    <string name="reason_action">இலக்கு “%1$s” செயல் போலத் தெரிகிறது</string>
+    <string name="reason_unidentified">இந்தத் தட்டலின் இலக்கை அடையாளம் காண முடியவில்லை</string>
+    <string name="reason_secret_field">உரை கடவுச்சொல், PIN அல்லது கட்டணப் புலத்தில் உள்ளிடப்படுகிறது</string>
+    <string name="reason_submit">உரை உடனடியாகச் சமர்ப்பிக்கப்படும்</string>
+    <string name="reason_always">இந்தக் கருவியின் ஒவ்வொரு பயன்பாட்டிற்கும் ஒப்புதல் அளிக்க நீங்கள் தேர்வுசெய்துள்ளீர்கள்</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">அலாரங்கள் மற்றும் டைமர்கள்</string>
+    <string name="group_apps">ஆப்ஸ்</string>
+    <string name="group_contacts">தொடர்புகள்</string>
+    <string name="group_calendar">கேலெண்டர்</string>
+    <string name="group_device">சாதனம்</string>
+    <string name="group_clipboard">கிளிப்போர்டு</string>
+    <string name="group_notifications">அறிவிப்புகள்</string>
+    <string name="group_settings">அமைப்புகள்</string>
+    <string name="group_screen">திரை</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">அலாரம் உருவாக்கு</string>
+    <string name="tool_alarm_list">அடுத்த அலாரம்</string>
+    <string name="tool_alarm_dismiss">அலாரத்தை நிறுத்து</string>
+    <string name="tool_timer_create">டைமரைத் தொடங்கு</string>
+    <string name="tool_timer_dismiss">டைமரை நிறுத்து</string>
+    <string name="tool_apps_list">ஆப்ஸ் பட்டியல்</string>
+    <string name="tool_apps_launch">ஆப்ஸைத் திற</string>
+    <string name="tool_contacts_search">தொடர்புகளைத் தேடு</string>
+    <string name="tool_contacts_get">தொடர்பு விவரங்கள்</string>
+    <string name="tool_calendar_list_calendars">கேலெண்டர் பட்டியல்</string>
+    <string name="tool_calendar_list_events">நிகழ்வுகள் பட்டியல்</string>
+    <string name="tool_calendar_create_event">நிகழ்வை உருவாக்கு</string>
+    <string name="tool_device_battery">பேட்டரி</string>
+    <string name="tool_device_flashlight">டார்ச்</string>
+    <string name="tool_device_get_volume">ஒலியளவைப் படி</string>
+    <string name="tool_device_set_volume">ஒலியளவை அமை</string>
+    <string name="tool_device_set_ringer_mode">ரிங்கர் பயன்முறையை அமை</string>
+    <string name="tool_clipboard_read">கிளிப்போர்டைப் படி</string>
+    <string name="tool_clipboard_write">கிளிப்போர்டில் எழுது</string>
+    <string name="tool_notifications_list">அறிவிப்புகள் பட்டியல்</string>
+    <string name="tool_settings_open">அமைப்புத் திரையைத் திற</string>
+    <string name="tool_screen_read">திரையைப் படி</string>
+    <string name="tool_screen_screenshot">ஸ்கிரீன்ஷாட்</string>
+    <string name="tool_screen_tap">தட்டு</string>
+    <string name="tool_screen_type">உரையைத் தட்டச்சு செய்</string>
+    <string name="tool_screen_scroll">உருட்டு</string>
+    <string name="tool_screen_swipe">ஸ்வைப் செய்</string>
+    <string name="tool_screen_global_action">சிஸ்டம் வழிசெலுத்தல்</string>
+    <string name="tool_screen_wait">திரைக்காகக் காத்திரு</string>
+</resources>

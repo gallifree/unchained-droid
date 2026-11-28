@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">Server</string>
+    <string name="mcp_server">Server MCP</string>
+    <string name="status_running">Berjalan di %1$s</string>
+    <string name="status_stopped">Berhenti</string>
+    <string name="server_error">Tidak dapat memulai di port %1$s: %2$s</string>
+    <string name="port">Port</string>
+    <string name="apply">Terapkan</string>
+    <string name="port_invalid">Port harus antara 1024 dan 65535</string>
+    <string name="token_note">Token akses. Setiap permintaan harus menyertakannya.</string>
+    <string name="copy_token">Salin token</string>
+    <string name="new_token">Token baru</string>
+    <string name="new_token_confirm">Ganti token? Asisten yang memakai token saat ini kehilangan akses sampai Anda memberi mereka token yang baru.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">Akses jarak jauh</string>
+    <string name="tunnel_switch">URL publik melalui Exposr</string>
+    <string name="tunnel_off">Nonaktif: server hanya dapat dijangkau dari ponsel ini.</string>
+    <string name="tunnel_starts">Dimulai bersama server.</string>
+    <string name="tunnel_connecting">Menghubungkan…</string>
+    <string name="tunnel_rotating">Mengambil URL baru…</string>
+    <string name="tunnel_unavailable">Tunnel tidak tersedia (%1$s). Mencoba lagi dalam 30 dtk…</string>
+    <string name="tunnel_running">Tunnel berjalan.</string>
+    <string name="tunnel_error">Kesalahan tunnel: %1$s</string>
+    <string name="tunnel_port_mismatch">Server Exposr ini meneruskan tunnel ponsel ke port %1$s, bukan %2$s. Atur port ke %1$s di sini, atau perbarui Exposr.</string>
+    <string name="copy_url">Salin URL konektor</string>
+    <string name="tunnel_not_running">Tunnel tidak berjalan</string>
+    <string name="new_url">URL baru</string>
+    <string name="new_url_confirm">Ganti URL publik? URL saat ini akan berhenti berfungsi.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">Kontrol layar</string>
+    <string name="screen_switch">Izinkan asisten melihat dan mengontrol layar</string>
+    <string name="screen_note">Mengaktifkan alat layar: membaca layar, tangkapan layar, ketukan, pengetikan, dan usapan di aplikasi apa pun. Memerlukan layanan aksesibilitas di bawah. Notifikasi ditampilkan selama asisten menggunakan layar. Kolom kata sandi tidak pernah dibaca.</string>
+    <string name="sensitive_note">Aplikasi sensitif: persetujuan Anda diminta di ponsel ini sebelum asisten membaca atau bertindak di aplikasi yang nama paketnya mengandung salah satu kata ini (satu per baris).</string>
+    <string name="save_list">Simpan daftar</string>
+    <string name="saved">Tersimpan</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">Izin</string>
+    <string name="grant">Berikan</string>
+    <string name="heading_audit">Log audit</string>
+    <string name="audit_empty">Belum ada pemanggilan alat.</string>
+    <string name="replace">Ganti</string>
+    <string name="ask_never">Tanya: tidak pernah</string>
+    <string name="ask_auto">Tanya: otomatis</string>
+    <string name="ask_always">Tanya: selalu</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">Tampilkan di atas aplikasi lain</string>
+    <string name="perm_overlay_why">Memungkinkan server membuka aplikasi, alarm, dan layar setelan saat berjalan di latar belakang. Tidak ada yang digambar di atas aplikasi lain.</string>
+    <string name="perm_contacts">Kontak</string>
+    <string name="perm_contacts_why">Mencari dan membaca kontak.</string>
+    <string name="perm_calendar">Kalender</string>
+    <string name="perm_calendar_why">Menampilkan daftar dan membuat acara.</string>
+    <string name="perm_notification_listener">Akses notifikasi</string>
+    <string name="perm_notification_listener_why">Menampilkan daftar notifikasi yang sedang ditampilkan.</string>
+    <string name="perm_accessibility">Layanan aksesibilitas</string>
+    <string name="perm_accessibility_why">Membaca layar serta mengetuk, mengetik, dan mengusap di aplikasi apa pun. Hanya digunakan saat kontrol layar aktif.</string>
+    <string name="perm_post_notifications">Tampilkan notifikasi</string>
+    <string name="perm_post_notifications_why">Diperlukan untuk meminta persetujuan Anda: tanpa ini, tindakan sensitif ditolak.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">Server MCP berjalan: asisten AI dapat menggunakan ponsel ini</string>
+    <string name="channel_approvals">Permintaan persetujuan</string>
+    <string name="notif_screen_title">Asisten AI sedang menggunakan layar Anda</string>
+    <string name="notif_screen_text">Tindakan terakhir: %1$s. Nonaktifkan kontrol layar di Unchained Droid untuk menghentikannya.</string>
+    <string name="accessibility_description">Memungkinkan asisten AI yang Anda hubungkan ke Unchained Droid membaca layar serta mengetuk, mengetik, dan mengusap di aplikasi apa pun. Layanan ini hanya bertindak saat kontrol layar aktif di Unchained Droid, meminta persetujuan Anda di aplikasi sensitif, dan tidak pernah membaca kolom kata sandi.</string>
+
+    <!-- approval -->
+    <string name="approve">Setujui</string>
+    <string name="deny">Tolak</string>
+    <string name="approval_title">Izinkan “%1$s”?</string>
+    <string name="approval_why">Alasan: %1$s</string>
+    <string name="approval_app">Aplikasi: %1$s</string>
+    <string name="approval_target">Target: %1$s</string>
+    <string name="approval_text">Teks yang akan diketik: %1$s</string>
+    <string name="approval_submit">Teks kemudian akan dikirim.</string>
+    <string name="approval_arguments">Detail: %1$s</string>
+    <string name="reason_sensitive_app">%1$s ada dalam daftar aplikasi sensitif Anda</string>
+    <string name="reason_action">target tampak seperti tindakan “%1$s”</string>
+    <string name="reason_unidentified">target ketukan ini tidak dapat dikenali</string>
+    <string name="reason_secret_field">teks dimasukkan ke kolom kata sandi, PIN, atau pembayaran</string>
+    <string name="reason_submit">teks langsung dikirim</string>
+    <string name="reason_always">Anda memilih untuk menyetujui setiap penggunaan alat ini</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">Alarm dan timer</string>
+    <string name="group_apps">Aplikasi</string>
+    <string name="group_contacts">Kontak</string>
+    <string name="group_calendar">Kalender</string>
+    <string name="group_device">Perangkat</string>
+    <string name="group_clipboard">Papan klip</string>
+    <string name="group_notifications">Notifikasi</string>
+    <string name="group_settings">Setelan</string>
+    <string name="group_screen">Layar</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">Buat alarm</string>
+    <string name="tool_alarm_list">Alarm berikutnya</string>
+    <string name="tool_alarm_dismiss">Tutup alarm</string>
+    <string name="tool_timer_create">Mulai timer</string>
+    <string name="tool_timer_dismiss">Tutup timer</string>
+    <string name="tool_apps_list">Daftar aplikasi</string>
+    <string name="tool_apps_launch">Buka aplikasi</string>
+    <string name="tool_contacts_search">Cari kontak</string>
+    <string name="tool_contacts_get">Detail kontak</string>
+    <string name="tool_calendar_list_calendars">Daftar kalender</string>
+    <string name="tool_calendar_list_events">Daftar acara</string>
+    <string name="tool_calendar_create_event">Buat acara</string>
+    <string name="tool_device_battery">Baterai</string>
+    <string name="tool_device_flashlight">Senter</string>
+    <string name="tool_device_get_volume">Baca volume</string>
+    <string name="tool_device_set_volume">Atur volume</string>
+    <string name="tool_device_set_ringer_mode">Atur mode dering</string>
+    <string name="tool_clipboard_read">Baca papan klip</string>
+    <string name="tool_clipboard_write">Tulis ke papan klip</string>
+    <string name="tool_notifications_list">Daftar notifikasi</string>
+    <string name="tool_settings_open">Buka layar setelan</string>
+    <string name="tool_screen_read">Baca layar</string>
+    <string name="tool_screen_screenshot">Tangkapan layar</string>
+    <string name="tool_screen_tap">Ketuk</string>
+    <string name="tool_screen_type">Ketik teks</string>
+    <string name="tool_screen_scroll">Gulir</string>
+    <string name="tool_screen_swipe">Usap</string>
+    <string name="tool_screen_global_action">Navigasi sistem</string>
+    <string name="tool_screen_wait">Tunggu layar</string>
+</resources>

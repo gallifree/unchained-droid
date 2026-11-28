@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">సర్వర్</string>
+    <string name="mcp_server">MCP సర్వర్</string>
+    <string name="status_running">%1$s లో నడుస్తోంది</string>
+    <string name="status_stopped">ఆగిపోయింది</string>
+    <string name="server_error">పోర్ట్ %1$s లో ప్రారంభించడం సాధ్యపడలేదు: %2$s</string>
+    <string name="port">పోర్ట్</string>
+    <string name="apply">వర్తింపజేయి</string>
+    <string name="port_invalid">పోర్ట్ 1024 నుండి 65535 మధ్య ఉండాలి</string>
+    <string name="token_note">యాక్సెస్ టోకెన్. ప్రతి అభ్యర్థనలో ఇది ఉండాలి.</string>
+    <string name="copy_token">టోకెన్‌ను కాపీ చేయి</string>
+    <string name="new_token">కొత్త టోకెన్</string>
+    <string name="new_token_confirm">టోకెన్‌ను మార్చాలా? ప్రస్తుత టోకెన్‌ను ఉపయోగిస్తున్న అసిస్టెంట్‌లు, మీరు కొత్తది ఇచ్చే వరకు యాక్సెస్ కోల్పోతాయి.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">రిమోట్ యాక్సెస్</string>
+    <string name="tunnel_switch">Exposr ద్వారా పబ్లిక్ URL</string>
+    <string name="tunnel_off">ఆఫ్‌లో ఉంది: ఈ ఫోన్ నుండి మాత్రమే సర్వర్‌ను చేరుకోవచ్చు.</string>
+    <string name="tunnel_starts">సర్వర్‌తో పాటు ప్రారంభమవుతుంది.</string>
+    <string name="tunnel_connecting">కనెక్ట్ అవుతోంది…</string>
+    <string name="tunnel_rotating">కొత్త URL పొందుతోంది…</string>
+    <string name="tunnel_unavailable">టన్నెల్ అందుబాటులో లేదు (%1$s). 30 సెకన్లలో మళ్లీ ప్రయత్నిస్తుంది…</string>
+    <string name="tunnel_running">టన్నెల్ నడుస్తోంది.</string>
+    <string name="tunnel_error">టన్నెల్ లోపం: %1$s</string>
+    <string name="tunnel_port_mismatch">ఈ Exposr సర్వర్ ఫోన్ టన్నెల్‌లను %2$s కు బదులుగా పోర్ట్ %1$s కు పంపుతుంది. ఇక్కడ పోర్ట్‌ను %1$s గా సెట్ చేయండి లేదా Exposr ను అప్‌డేట్ చేయండి.</string>
+    <string name="copy_url">కనెక్టర్ URL ను కాపీ చేయి</string>
+    <string name="tunnel_not_running">టన్నెల్ నడవడం లేదు</string>
+    <string name="new_url">కొత్త URL</string>
+    <string name="new_url_confirm">పబ్లిక్ URL ను మార్చాలా? ప్రస్తుత URL పని చేయడం ఆగిపోతుంది.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">స్క్రీన్ నియంత్రణ</string>
+    <string name="screen_switch">అసిస్టెంట్‌లు స్క్రీన్‌ను చూడటానికి, నియంత్రించడానికి అనుమతించు</string>
+    <string name="screen_note">స్క్రీన్ టూల్స్‌ను ఆన్ చేస్తుంది: ఏ యాప్‌లోనైనా స్క్రీన్ చదవడం, స్క్రీన్‌షాట్‌లు, ట్యాప్‌లు, టైపింగ్, స్వైప్‌లు. దీనికి కింద ఉన్న యాక్సెసిబిలిటీ సర్వీస్ అవసరం. అసిస్టెంట్ స్క్రీన్‌ను ఉపయోగిస్తున్నంత సేపు ఒక నోటిఫికేషన్ కనిపిస్తుంది. పాస్‌వర్డ్ ఫీల్డ్‌లను ఎప్పుడూ చదవదు.</string>
+    <string name="sensitive_note">సున్నితమైన యాప్‌లు: ప్యాకేజీ పేరులో ఈ పదాలలో ఏదైనా ఉన్న యాప్‌లో (ఒక్కో లైన్‌కు ఒకటి) అసిస్టెంట్ ఏదైనా చదవడానికి లేదా చర్య తీసుకోవడానికి ముందు, ఈ ఫోన్‌లోనే మీ ఆమోదం అడుగుతుంది.</string>
+    <string name="save_list">జాబితాను సేవ్ చేయి</string>
+    <string name="saved">సేవ్ అయింది</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">అనుమతులు</string>
+    <string name="grant">అనుమతి ఇవ్వు</string>
+    <string name="heading_audit">ఆడిట్ లాగ్</string>
+    <string name="audit_empty">ఇంకా టూల్ కాల్ ఏదీ లేదు.</string>
+    <string name="replace">మార్చు</string>
+    <string name="ask_never">అడగు: ఎప్పుడూ వద్దు</string>
+    <string name="ask_auto">అడగు: ఆటో</string>
+    <string name="ask_always">అడగు: ఎల్లప్పుడూ</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">ఇతర యాప్‌లపై చూపడం</string>
+    <string name="perm_overlay_why">సర్వర్ బ్యాక్‌గ్రౌండ్‌లో నడుస్తున్నప్పుడు యాప్‌లు, అలారాలు, సెట్టింగ్‌ల స్క్రీన్‌లను తెరవడానికి అనుమతిస్తుంది. ఇతర యాప్‌లపై ఏమీ చూపబడదు.</string>
+    <string name="perm_contacts">కాంటాక్ట్‌లు</string>
+    <string name="perm_contacts_why">కాంటాక్ట్‌లను వెతకడం, చదవడం.</string>
+    <string name="perm_calendar">క్యాలెండర్</string>
+    <string name="perm_calendar_why">ఈవెంట్‌ల జాబితా చూడడం, ఈవెంట్‌లు సృష్టించడం.</string>
+    <string name="perm_notification_listener">నోటిఫికేషన్ యాక్సెస్</string>
+    <string name="perm_notification_listener_why">ప్రస్తుతం కనిపిస్తున్న నోటిఫికేషన్‌ల జాబితా చూడడం.</string>
+    <string name="perm_accessibility">యాక్సెసిబిలిటీ సర్వీస్</string>
+    <string name="perm_accessibility_why">ఏ యాప్‌లోనైనా స్క్రీన్ చదవడం, ట్యాప్ చేయడం, టైప్ చేయడం, స్వైప్ చేయడం. స్క్రీన్ నియంత్రణ ఆన్‌లో ఉన్నప్పుడు మాత్రమే ఉపయోగించబడుతుంది.</string>
+    <string name="perm_post_notifications">నోటిఫికేషన్‌లు చూపడం</string>
+    <string name="perm_post_notifications_why">మీ ఆమోదం అడగడానికి అవసరం: ఇది లేకపోతే సున్నితమైన చర్యలు తిరస్కరించబడతాయి.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP సర్వర్ నడుస్తోంది: AI అసిస్టెంట్‌లు ఈ ఫోన్‌ను ఉపయోగించగలవు</string>
+    <string name="channel_approvals">ఆమోద అభ్యర్థనలు</string>
+    <string name="notif_screen_title">ఒక AI అసిస్టెంట్ మీ స్క్రీన్‌ను ఉపయోగిస్తోంది</string>
+    <string name="notif_screen_text">చివరి చర్య: %1$s. ఆపడానికి Unchained Droid లో స్క్రీన్ నియంత్రణను ఆఫ్ చేయండి.</string>
+    <string name="accessibility_description">మీరు Unchained Droid కు కనెక్ట్ చేసిన AI అసిస్టెంట్‌లు ఏ యాప్‌లోనైనా స్క్రీన్ చదవడానికి, ట్యాప్ చేయడానికి, టైప్ చేయడానికి, స్వైప్ చేయడానికి అనుమతిస్తుంది. Unchained Droid లో స్క్రీన్ నియంత్రణ ఆన్‌లో ఉన్నప్పుడు మాత్రమే ఇది పనిచేస్తుంది, సున్నితమైన యాప్‌లలో మీ ఆమోదం అడుగుతుంది, పాస్‌వర్డ్ ఫీల్డ్‌లను ఎప్పుడూ చదవదు.</string>
+
+    <!-- approval -->
+    <string name="approve">ఆమోదించు</string>
+    <string name="deny">తిరస్కరించు</string>
+    <string name="approval_title">“%1$s” ను అనుమతించాలా?</string>
+    <string name="approval_why">కారణం: %1$s</string>
+    <string name="approval_app">యాప్: %1$s</string>
+    <string name="approval_target">లక్ష్యం: %1$s</string>
+    <string name="approval_text">టైప్ చేయబోయే టెక్స్ట్: %1$s</string>
+    <string name="approval_submit">ఆ తర్వాత టెక్స్ట్ సబ్మిట్ చేయబడుతుంది.</string>
+    <string name="approval_arguments">వివరాలు: %1$s</string>
+    <string name="reason_sensitive_app">%1$s మీ సున్నితమైన యాప్‌ల జాబితాలో ఉంది</string>
+    <string name="reason_action">లక్ష్యం “%1$s” చర్యలా కనిపిస్తోంది</string>
+    <string name="reason_unidentified">ఈ ట్యాప్ లక్ష్యాన్ని గుర్తించడం సాధ్యం కాలేదు</string>
+    <string name="reason_secret_field">టెక్స్ట్ పాస్‌వర్డ్, PIN లేదా చెల్లింపు ఫీల్డ్‌లోకి వెళ్తోంది</string>
+    <string name="reason_submit">టెక్స్ట్ వెంటనే సబ్మిట్ చేయబడుతుంది</string>
+    <string name="reason_always">ఈ టూల్ ప్రతి వినియోగానికి ఆమోదం ఇవ్వాలని మీరు ఎంచుకున్నారు</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">అలారాలు, టైమర్‌లు</string>
+    <string name="group_apps">యాప్‌లు</string>
+    <string name="group_contacts">కాంటాక్ట్‌లు</string>
+    <string name="group_calendar">క్యాలెండర్</string>
+    <string name="group_device">పరికరం</string>
+    <string name="group_clipboard">క్లిప్‌బోర్డ్</string>
+    <string name="group_notifications">నోటిఫికేషన్‌లు</string>
+    <string name="group_settings">సెట్టింగ్‌లు</string>
+    <string name="group_screen">స్క్రీన్</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">అలారం సృష్టించు</string>
+    <string name="tool_alarm_list">తదుపరి అలారం</string>
+    <string name="tool_alarm_dismiss">అలారం ఆపివేయి</string>
+    <string name="tool_timer_create">టైమర్ ప్రారంభించు</string>
+    <string name="tool_timer_dismiss">టైమర్ ఆపివేయి</string>
+    <string name="tool_apps_list">యాప్‌ల జాబితా</string>
+    <string name="tool_apps_launch">యాప్ తెరువు</string>
+    <string name="tool_contacts_search">కాంటాక్ట్‌లను వెతుకు</string>
+    <string name="tool_contacts_get">కాంటాక్ట్ వివరాలు</string>
+    <string name="tool_calendar_list_calendars">క్యాలెండర్‌ల జాబితా</string>
+    <string name="tool_calendar_list_events">ఈవెంట్‌ల జాబితా</string>
+    <string name="tool_calendar_create_event">ఈవెంట్ సృష్టించు</string>
+    <string name="tool_device_battery">బ్యాటరీ</string>
+    <string name="tool_device_flashlight">టార్చ్</string>
+    <string name="tool_device_get_volume">వాల్యూమ్ చదువు</string>
+    <string name="tool_device_set_volume">వాల్యూమ్ సెట్ చేయి</string>
+    <string name="tool_device_set_ringer_mode">రింగర్ మోడ్ సెట్ చేయి</string>
+    <string name="tool_clipboard_read">క్లిప్‌బోర్డ్ చదువు</string>
+    <string name="tool_clipboard_write">క్లిప్‌బోర్డ్‌లో రాయి</string>
+    <string name="tool_notifications_list">నోటిఫికేషన్‌ల జాబితా</string>
+    <string name="tool_settings_open">సెట్టింగ్‌ల స్క్రీన్ తెరువు</string>
+    <string name="tool_screen_read">స్క్రీన్ చదువు</string>
+    <string name="tool_screen_screenshot">స్క్రీన్‌షాట్</string>
+    <string name="tool_screen_tap">ట్యాప్ చేయి</string>
+    <string name="tool_screen_type">టెక్స్ట్ టైప్ చేయి</string>
+    <string name="tool_screen_scroll">స్క్రోల్ చేయి</string>
+    <string name="tool_screen_swipe">స్వైప్ చేయి</string>
+    <string name="tool_screen_global_action">సిస్టమ్ నావిగేషన్</string>
+    <string name="tool_screen_wait">స్క్రీన్ కోసం వేచి ఉండు</string>
+</resources>

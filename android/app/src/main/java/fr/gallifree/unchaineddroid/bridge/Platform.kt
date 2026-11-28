@@ -62,7 +62,7 @@ class Platform(context: Context) {
             else -> when (name) {
                 "_permissions" -> JSONObject(Permissions.status(app) as Map<*, *>)
                 "_screen_context" -> ScreenService.context(a.getString("tool"), a.getJSONObject("args"))
-                "_approval_show" -> Approvals.show(app, a.getString("id"), a.getString("title"), a.getString("text"))
+                "_approval_show" -> Approvals.show(app, a)
                 "_approval_hide" -> Approvals.hide(app, a.getString("id"))
                 "_http_post" -> httpPostJson(a.getString("url"), a.getString("body"))
                 else -> error("no Android module for $name")

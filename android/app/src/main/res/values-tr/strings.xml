@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+  Copyright (C) 2026 Gallifree
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+
+    <!-- ui -->
+    <string name="heading_server">Sunucu</string>
+    <string name="mcp_server">MCP sunucusu</string>
+    <string name="status_running">%1$s adresinde çalışıyor</string>
+    <string name="status_stopped">Durduruldu</string>
+    <string name="server_error">%1$s numaralı bağlantı noktasında başlatılamadı: %2$s</string>
+    <string name="port">Bağlantı noktası</string>
+    <string name="apply">Uygula</string>
+    <string name="port_invalid">Bağlantı noktası 1024 ile 65535 arasında olmalıdır</string>
+    <string name="token_note">Erişim belirteci. Her istekte bulunmalıdır.</string>
+    <string name="copy_token">Belirteci kopyala</string>
+    <string name="new_token">Yeni belirteç</string>
+    <string name="new_token_confirm">Belirteç değiştirilsin mi? Mevcut belirteci kullanan asistanlar, yenisini verene kadar erişimi kaybeder.</string>
+
+    <!-- remote -->
+    <string name="heading_remote">Uzaktan erişim</string>
+    <string name="tunnel_switch">Exposr üzerinden genel URL</string>
+    <string name="tunnel_off">Kapalı: sunucuya yalnızca bu telefondan erişilebilir.</string>
+    <string name="tunnel_starts">Sunucuyla birlikte başlar.</string>
+    <string name="tunnel_connecting">Bağlanıyor…</string>
+    <string name="tunnel_rotating">Yeni URL alınıyor…</string>
+    <string name="tunnel_unavailable">Tünel kullanılamıyor (%1$s). 30 sn sonra yeniden denenecek…</string>
+    <string name="tunnel_running">Tünel çalışıyor.</string>
+    <string name="tunnel_error">Tünel hatası: %1$s</string>
+    <string name="tunnel_port_mismatch">Bu Exposr sunucusu telefon tünellerini %2$s yerine %1$s numaralı bağlantı noktasına yönlendiriyor. Burada bağlantı noktasını %1$s yapın veya Exposr\'ı güncelleyin.</string>
+    <string name="copy_url">Bağlayıcı URL\'sini kopyala</string>
+    <string name="tunnel_not_running">Tünel çalışmıyor</string>
+    <string name="new_url">Yeni URL</string>
+    <string name="new_url_confirm">Genel URL değiştirilsin mi? Mevcut URL artık çalışmayacak.</string>
+
+    <!-- screen -->
+    <string name="heading_screen">Ekran denetimi</string>
+    <string name="screen_switch">Asistanların ekranı görmesine ve denetlemesine izin ver</string>
+    <string name="screen_note">Ekran araçlarını açar: herhangi bir uygulamada ekranı okuma, ekran görüntüsü alma, dokunma, yazma ve kaydırma. Aşağıdaki erişilebilirlik hizmetini gerektirir. Bir asistan ekranı kullanırken bildirim gösterilir. Parola alanları asla okunmaz.</string>
+    <string name="sensitive_note">Hassas uygulamalar: bir asistan, paket adı bu kelimelerden birini içeren bir uygulamada okuma yapmadan veya işlem yapmadan önce bu telefonda onayınız istenir (her satıra bir kelime).</string>
+    <string name="save_list">Listeyi kaydet</string>
+    <string name="saved">Kaydedildi</string>
+
+    <!-- misc -->
+    <string name="heading_permissions">İzinler</string>
+    <string name="grant">İzin ver</string>
+    <string name="heading_audit">Denetim günlüğü</string>
+    <string name="audit_empty">Henüz araç çağrısı yok.</string>
+    <string name="replace">Değiştir</string>
+    <string name="ask_never">Sor: asla</string>
+    <string name="ask_auto">Sor: otomatik</string>
+    <string name="ask_always">Sor: her zaman</string>
+
+    <!-- perms -->
+    <string name="perm_overlay">Diğer uygulamaların üzerinde göster</string>
+    <string name="perm_overlay_why">Sunucunun arka planda çalışırken uygulamaları, alarmları ve ayar ekranlarını açmasını sağlar. Diğer uygulamaların üzerine hiçbir şey çizilmez.</string>
+    <string name="perm_contacts">Kişiler</string>
+    <string name="perm_contacts_why">Kişileri arama ve okuma.</string>
+    <string name="perm_calendar">Takvim</string>
+    <string name="perm_calendar_why">Etkinlikleri listeleme ve oluşturma.</string>
+    <string name="perm_notification_listener">Bildirim erişimi</string>
+    <string name="perm_notification_listener_why">Şu anda gösterilen bildirimleri listeleme.</string>
+    <string name="perm_accessibility">Erişilebilirlik hizmeti</string>
+    <string name="perm_accessibility_why">Herhangi bir uygulamada ekranı okuma, dokunma, yazma ve kaydırma. Yalnızca ekran denetimi açıkken kullanılır.</string>
+    <string name="perm_post_notifications">Bildirimleri göster</string>
+    <string name="perm_post_notifications_why">Onayınızı istemek için gereklidir: bu olmadan hassas işlemler reddedilir.</string>
+
+    <!-- notif -->
+    <string name="notif_server_text">MCP sunucusu çalışıyor: yapay zekâ asistanları bu telefonu kullanabilir</string>
+    <string name="channel_approvals">Onay istekleri</string>
+    <string name="notif_screen_title">Bir yapay zekâ asistanı ekranınızı kullanıyor</string>
+    <string name="notif_screen_text">Son işlem: %1$s. Durdurmak için Unchained Droid\'de ekran denetimini kapatın.</string>
+    <string name="accessibility_description">Unchained Droid\'e bağladığınız yapay zekâ asistanlarının herhangi bir uygulamada ekranı okumasına, dokunmasına, yazmasına ve kaydırmasına izin verir. Yalnızca Unchained Droid\'de ekran denetimi açıkken çalışır, hassas uygulamalarda onayınızı ister ve parola alanlarını asla okumaz.</string>
+
+    <!-- approval -->
+    <string name="approve">Onayla</string>
+    <string name="deny">Reddet</string>
+    <string name="approval_title">“%1$s” işlemine izin verilsin mi?</string>
+    <string name="approval_why">Neden: %1$s</string>
+    <string name="approval_app">Uygulama: %1$s</string>
+    <string name="approval_target">Hedef: %1$s</string>
+    <string name="approval_text">Yazılacak metin: %1$s</string>
+    <string name="approval_submit">Metin ardından gönderilecek.</string>
+    <string name="approval_arguments">Ayrıntılar: %1$s</string>
+    <string name="reason_sensitive_app">%1$s hassas uygulamalar listenizde</string>
+    <string name="reason_action">hedef bir “%1$s” işlemine benziyor</string>
+    <string name="reason_unidentified">bu dokunmanın hedefi belirlenemiyor</string>
+    <string name="reason_secret_field">metin bir parola, PIN veya ödeme alanına yazılıyor</string>
+    <string name="reason_submit">metin hemen gönderiliyor</string>
+    <string name="reason_always">bu aracın her kullanımını onaylamayı seçtiniz</string>
+
+    <!-- groups -->
+    <string name="group_alarms_and_timers">Alarmlar ve zamanlayıcılar</string>
+    <string name="group_apps">Uygulamalar</string>
+    <string name="group_contacts">Kişiler</string>
+    <string name="group_calendar">Takvim</string>
+    <string name="group_device">Cihaz</string>
+    <string name="group_clipboard">Pano</string>
+    <string name="group_notifications">Bildirimler</string>
+    <string name="group_settings">Ayarlar</string>
+    <string name="group_screen">Ekran</string>
+
+    <!-- tools -->
+    <string name="tool_alarm_create">Alarm oluştur</string>
+    <string name="tool_alarm_list">Sonraki alarm</string>
+    <string name="tool_alarm_dismiss">Alarmı kapat</string>
+    <string name="tool_timer_create">Zamanlayıcı başlat</string>
+    <string name="tool_timer_dismiss">Zamanlayıcıyı kapat</string>
+    <string name="tool_apps_list">Uygulamaları listele</string>
+    <string name="tool_apps_launch">Uygulamayı başlat</string>
+    <string name="tool_contacts_search">Kişilerde ara</string>
+    <string name="tool_contacts_get">Kişi ayrıntıları</string>
+    <string name="tool_calendar_list_calendars">Takvimleri listele</string>
+    <string name="tool_calendar_list_events">Etkinlikleri listele</string>
+    <string name="tool_calendar_create_event">Etkinlik oluştur</string>
+    <string name="tool_device_battery">Pil</string>
+    <string name="tool_device_flashlight">El feneri</string>
+    <string name="tool_device_get_volume">Ses düzeyini oku</string>
+    <string name="tool_device_set_volume">Ses düzeyini ayarla</string>
+    <string name="tool_device_set_ringer_mode">Zil modunu ayarla</string>
+    <string name="tool_clipboard_read">Panoyu oku</string>
+    <string name="tool_clipboard_write">Panoya yaz</string>
+    <string name="tool_notifications_list">Bildirimleri listele</string>
+    <string name="tool_settings_open">Ayar ekranını aç</string>
+    <string name="tool_screen_read">Ekranı oku</string>
+    <string name="tool_screen_screenshot">Ekran görüntüsü</string>
+    <string name="tool_screen_tap">Dokun</string>
+    <string name="tool_screen_type">Metin yaz</string>
+    <string name="tool_screen_scroll">Kaydır</string>
+    <string name="tool_screen_swipe">Parmakla kaydır</string>
+    <string name="tool_screen_global_action">Sistem gezinmesi</string>
+    <string name="tool_screen_wait">Ekranı bekle</string>
+</resources>

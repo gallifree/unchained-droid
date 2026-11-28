@@ -17,8 +17,8 @@ android {
         applicationId = "fr.gallifree.unchaineddroid"
         minSdk = 34
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         ndk { abiFilters += "arm64-v8a" }
     }
 
@@ -28,6 +28,12 @@ android {
             // Personal sideloaded build: sign release with the debug key.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+
+    // Translations: a string missing in any language, left over, or with the wrong placeholders
+    // fails the release build (lintVitalRelease), and so CI.
+    lint {
+        fatal += listOf("MissingTranslation", "ExtraTranslation", "StringFormatCount", "StringFormatMatches", "StringFormatInvalid")
     }
 
     compileOptions {

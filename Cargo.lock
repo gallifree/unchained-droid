@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "phone_android"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "android_logger",
  "exposr-client",
@@ -492,7 +492,7 @@ dependencies = [
 
 [[package]]
 name = "phone_mcp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "log",
  "serde",

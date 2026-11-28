@@ -327,11 +327,11 @@ class ScreenService : AccessibilityService() {
     /** Persistent notification while an assistant uses the screen; it goes away after a quiet half minute. */
     private fun notice(tool: String) {
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(NOTICE_CHANNEL, "Screen control", NotificationManager.IMPORTANCE_LOW))
+        manager.createNotificationChannel(NotificationChannel(NOTICE_CHANNEL, getString(R.string.heading_screen), NotificationManager.IMPORTANCE_LOW))
         val notification = NotificationCompat.Builder(this, NOTICE_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("An AI assistant is using your screen")
-            .setContentText("Last action: $tool. Turn off Screen control in Unchained Droid to stop it.")
+            .setContentTitle(getString(R.string.notif_screen_title))
+            .setContentText(getString(R.string.notif_screen_text, tool))
             .setOngoing(true)
             .setSilent(true)
             .build()
