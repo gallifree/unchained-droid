@@ -1,0 +1,57 @@
+# Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+# Copyright (C) 2026 Gallifree
+# This program is free software: you can redistribute it and/or modify it under the terms of the
+# GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Builds the debug and release APKs on every push to main (and on demand).
+# Both are signed with ~/.android/debug.keystore. Without the DEBUG_KEYSTORE_B64
+# secret, Gradle generates a new key on every run, and a phone can't update an
+# installed APK signed with another key (only uninstall + reinstall, which wipes the settings).
+name: APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Signing key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        if: env.DEBUG_KEYSTORE_B64 != ''
+        run: mkdir -p ~/.android && echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+
+      # The ubuntu runner ships the SDK and NDKs; scripts/build-android-lib.sh uses cargo-ndk on x86_64.
+      - name: Build APKs
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unchained-droid-${{ github.sha }}
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

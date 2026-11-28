@@ -1,0 +1,40 @@
+# Rust
+/target
+
+# Android / Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/.kotlin/
+.externalNativeBuild/
+.cxx/
+# Built by scripts/build-android-lib.sh
+android/app/src/main/jniLibs/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Machine-specific configuration (SDK path)
+local.properties
+
+# Signing material and secrets: never commit these
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+signing.properties
+secrets.properties
+google-services.json
+.env
+.env.*
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

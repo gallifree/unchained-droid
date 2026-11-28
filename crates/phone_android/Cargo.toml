@@ -1,0 +1,35 @@
+# Unchained Droid: an on-device MCP server that lets an AI assistant control an Android phone.
+# Copyright (C) 2026 Gallifree
+# This program is free software: you can redistribute it and/or modify it under the terms of the
+# GNU General Public License version 3. It comes WITHOUT ANY WARRANTY. See the LICENSE file.
+# SPDX-License-Identifier: GPL-3.0-only
+
+[package]
+name = "phone_android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Android host for phone_mcp: JNI bridge to the Kotlin capability modules, and the exposr tunnel."
+
+[lib]
+# Loaded by Kotlin with System.loadLibrary("unchaineddroid").
+name = "unchaineddroid"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+phone_mcp = { path = "../phone_mcp" }
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+jni = "0.22"
+# Public MCP tunnel through exposr (t.gallifree.app).
+# The exact commit is pinned in Cargo.lock (`cargo update -p exposr-client` to move it).
+exposr-client = { git = "https://github.com/gallifree/exposr" }
+exposr-proto = { git = "https://github.com/gallifree/exposr" }
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+# Routes exposr's tracing output to logcat through `log`.
+tracing = { version = "0.1", features = ["log"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
