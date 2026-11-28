@@ -104,8 +104,8 @@ Every tool carries the MCP annotations `readOnlyHint`, `destructiveHint`, `idemp
 
 ## Installation
 
-Build the APK (see [Build](#build)) or take it from a run of the `APK` GitHub Actions workflow, copy it to the
-phone and open it.
+Download the APK from the [Releases](https://github.com/Gallifree/unchained-droid/releases) page (or build it,
+see [Build](#build)), copy it to the phone and open it.
 
 Android treats an APK opened from a file manager or a browser as "restricted": the notification-access,
 accessibility and display-over-apps switches are greyed out until you open **App info → ⋮ → Allow restricted
@@ -207,7 +207,8 @@ adb logcat -s UnchainedDroid:V exposr:V
 ```
 
 The release build is signed with the debug key; set up your own signing config before distributing an APK.
-CI (`.github/workflows/apk.yml`) builds both APKs on every push to `main`.
+CI (`.github/workflows/apk.yml`) builds both APKs on every push to `main`, and attaches the release APK to the
+GitHub Release when a `v*` tag is pushed.
 
 Settings and the audit log live in the app's private storage (`files/config.json`, `files/audit.jsonl`).
 

@@ -5,6 +5,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 # Builds the debug and release APKs on every push to main (and on demand).
+# On a v* tag, or on demand with a tag given, the release APK is also attached to
+# that tag's GitHub Release (created if it does not exist yet).
 # Both are signed with ~/.android/debug.keystore. Without the DEBUG_KEYSTORE_B64
 # secret, Gradle generates a new key on every run, and a phone can't update an
 # installed APK signed with another key (only uninstall + reinstall, which wipes the settings).
@@ -13,7 +15,16 @@ name: APK
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Attach the APK to the release of this existing tag (e.g. v0.1.0). Empty: build only."
+        required: false
+
+# Needed to create a release and upload its assets.
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -55,3 +66,15 @@ jobs:
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+
+      - name: Attach the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Through env, never inlined in the script: the input is free text.
+          TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+        if: env.TAG != ''
+        run: |
+          apk="unchained-droid-$TAG.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$apk"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --generate-notes
+          gh release upload "$TAG" "$apk" --clobber
